@@ -1,0 +1,10 @@
+certifi==2026.11.20
+keyring==25.7.0
+matplotlib==3.11.2
+numpy==2.5.5
+pillow==13.0.0
+plotly==7.3.0
+pyproj==3.8.0
+rasterio==1.5.2
+requests==2.34.2
+scipy==1.18.1
