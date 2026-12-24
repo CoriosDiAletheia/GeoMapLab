@@ -90,7 +90,7 @@ def componer(img: Image.Image, m: dict) -> Image.Image:
     cF = W - cL - cD - 2 * gap
     desc = _partir(F['txt'], m.get('texto', ''), cD)
     lat, lon = m['centro']
-    tam = f'{miles(dw)} × {miles(dh)} px' + (i18n(' (aquí ampliada ×{0}, {1})', f, 'suavizada' if m.get('suave') else i18n('sin suavizar')) if f > 1 else i18n(' (aquí reducida a 1/{0})', red) if red > 1 else '')
+    tam = f'{miles(dw)} × {miles(dh)} px' + (i18n(' (aquí ampliada ×{0}, {1})', f, i18n('suavizada') if m.get('suave') else i18n('sin suavizar')) if f > 1 else i18n(' (aquí reducida a 1/{0})', red) if red > 1 else '')
     ficha = [(i18n('Función'), f"{m['titulo']} ({m['codigo']})")]
     if m.get('area'):
         ficha.append((i18n('Área'), m['area']))

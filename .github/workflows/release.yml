@@ -26,4 +26,9 @@ jobs:
           cp installers/install.ps1 "dist/$V/"
           LATEST=false
           [ "$V" = "$(cat installers/latest.txt)" ] && LATEST=true
-          gh release create "$TAG" dist/"$V"/* --title "GeoMapLab $V" --notes-file "versions/$V/README.md" --latest="$LATEST"
+          if gh release view "$TAG" >/dev/null 2>&1; then   # the tag was moved: replace the files
+            gh release upload "$TAG" dist/"$V"/* --clobber
+            gh release edit "$TAG" --notes-file "versions/$V/README.md" --latest="$LATEST"
+          else
+            gh release create "$TAG" dist/"$V"/* --title "GeoMapLab $V" --notes-file "versions/$V/README.md" --latest="$LATEST"
+          fi
