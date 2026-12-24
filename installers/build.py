@@ -98,7 +98,7 @@ exit /b %errorlevel%
 def unix(version, content):
     z = as_tgz(content)
     uv = PINS['uv']
-    t = fill('unix.sh.in', {'VERSION': version, 'REPO': REPO, 'UV_VERSION': uv['version'], 'SHA_TGZ': hashlib.sha256(z).hexdigest(), **{f'SHA_{k}': v for k, v in uv['sha256'].items()}})
+    t = fill('unix.sh.in', {'VERSION': version, 'REPO': REPO, 'UV_VERSION': uv['version'], 'SHA_TGZ': hashlib.sha256(z).hexdigest(), 'APPLE_CHIP': 'yes' if 'numba' in (ROOT / 'versions' / version / 'requirements.txt').read_text(encoding='utf-8') else 'no', **{f'SHA_{k}': v for k, v in uv['sha256'].items()}})
     return (t.rstrip('\n') + '\n' + lines(z) + '\n').encode('ascii')
 
 

@@ -86,11 +86,15 @@ irm https://github.com/CoriosDiAletheia/GeoMapLab/releases/latest/download/insta
 
 If Python 3.12 or 3.13 is missing, the installer gets it from python.org and checks its signature.
 
-### macOS 13 or later
+### macOS 15 or later
+
+Versions 1.x need a Mac with an Apple chip (M1 or newer). On Intel Macs only versions 0.x have the libraries they need, and they were not tested there.
 
 Open the `.zip`, then **right-click** `GeoMapLab-….command` and choose **Open**. If macOS still blocks it, go to **System Settings → Privacy & Security** and choose **Open Anyway**. The app is added to `~/Applications` and to the desktop.
 
 ### Linux (x86-64 and ARM)
+
+Ubuntu 20.04, Debian 10, Fedora 29 or later.
 
 ```sh
 sh GeoMapLab-1.2.2-Linux.sh
