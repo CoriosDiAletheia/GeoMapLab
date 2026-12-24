@@ -1,0 +1,4 @@
+__pycache__/
+backup_v0.5/
+*.pyc
+vendor/
