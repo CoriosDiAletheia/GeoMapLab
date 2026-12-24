@@ -3,6 +3,7 @@ from __future__ import annotations
 import http.server
 import json
 import mimetypes
+import os
 import re
 import shutil
 import threading
@@ -301,7 +302,7 @@ class Manejador(http.server.BaseHTTPRequestHandler):
 
 class Servidor(http.server.ThreadingHTTPServer):
     daemon_threads = True
-    allow_reuse_address = False
+    allow_reuse_address = os.name != 'nt'                             # en Windows dejaría abrir dos veces el mismo puerto; en los demás evita esperar un minuto al reabrir
 
 
 def podar_cache(tope=4e9):

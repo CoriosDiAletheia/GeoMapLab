@@ -379,7 +379,7 @@ class Manejador(http.server.BaseHTTPRequestHandler):
 
 class Servidor(http.server.ThreadingHTTPServer):
     daemon_threads = True
-    allow_reuse_address = False
+    allow_reuse_address = os.name != 'nt'                             # en Windows dejaría abrir dos veces el mismo puerto; en los demás evita esperar un minuto al reabrir
 
 
 def arrancar(puerto=PUERTO):
