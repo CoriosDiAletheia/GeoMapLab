@@ -864,7 +864,7 @@ function crearMotor() {
     // señal
     const x0 = W - 18, y0 = 24, fuerza = S.enlazado ? 4 : 1 + Math.floor((t / 300) % 4);
     for (let i = 0; i < 4; i++) { g2.fillStyle = i < fuerza ? '#8fffbe' : 'rgba(143,255,190,.2)'; g2.fillRect(x0 - (4 - i) * 6, y0 - 4 - i * 3, 4, 4 + i * 3); }
-    texto(S.enlazado ? i18n('ENLACE OK') : 'ENLAZANDO', x0 - 30, y0, { tam: 10, alin: 'right', col: S.enlazado ? '#8fffbe' : '#ffe08a' });
+    texto(S.enlazado ? i18n('ENLACE OK') : i18n('ENLAZANDO'), x0 - 30, y0, { tam: 10, alin: 'right', col: S.enlazado ? '#8fffbe' : '#ffe08a' });
     texto(i18n('BANDA X · {0} dBm', (-92 + fuerza * 6 + Math.sin(t * .003) * 1.5).toFixed(1)), x0, y0 + 15, { tam: 9, alin: 'right', col: 'rgba(207,233,217,.65)' });
   }
   /* Altura del satélite sobre el horizonte visto desde el punto. */
@@ -903,12 +903,12 @@ function crearMotor() {
     const nad = grad(Math.acos(Math.max(-1, Math.min(1, pp(uni(res(objetivo(), s.P)), esc(s.U, -1))))));
     const el = elevacion(s), falta = Math.max(0, (medioPaso(S.alt) - theta(t)) / omega() / 1000);
     const filas = [S.nombre, i18n('PASO {0}:{1} · ×{2}', String(Math.floor(falta / 60)).padStart(2, '0'), String(Math.floor(falta % 60)).padStart(2, '0'), ACEL), `ELEV ${el.toFixed(1)}°`, `ALT ${(S.alt + Math.sin(t * .0003) * .3).toFixed(1)} km`, i18n('VEL {0} km/s', (base.vel + Math.sin(t * .0007) * .003).toFixed(3)),
-      `INC ${base.inc.toFixed(1)}°`, `NADIR ${nad.toFixed(1)}°`, `GSD ${base.gsd} m`, `LAT ${E.o.lat.toFixed(5)}`, `LON ${E.o.lon.toFixed(5)}`, `FOTO ${String(S.capturas).padStart(4, '0')}`];
+      `INC ${base.inc.toFixed(1)}°`, `NADIR ${nad.toFixed(1)}°`, `GSD ${base.gsd} m`, `LAT ${E.o.lat.toFixed(5)}`, `LON ${E.o.lon.toFixed(5)}`, i18n('FOTO {0}', String(S.capturas).padStart(4, '0'))];
     filas.forEach((f, i) => texto(f, W - 24, 58 + i * 14, { tam: 9.5, alin: 'right', col: !i ? '#ffe08a' : i === 1 && falta < 12 ? ((t / 300 | 0) % 2 ? '#ff8a8a' : '#ffc2a8') : 'rgba(207,233,217,.85)', max: W * .5 }));
     senal(24, 74, el);
     const pct = Math.round(S.barrido * 100);
-    texto(S.procesando ? i18n('PROCESANDO EN ESTA COMPUTADORA') : S.prog.f > 0 ? i18n('BARRIDO {0} %', pct) : 'BARRIDO', cx, cy + 74, { tam: 10, alin: 'center', col: '#b6ffd2' });
-    if (S.flash > .05) texto(`CAPTURA ${String(S.capturas).padStart(4, '0')}`, cx, cy - 64, { tam: 10.5, alin: 'center', peso: 500, col: `rgba(255,255,255,${S.flash})` });
+    texto(S.procesando ? i18n('PROCESANDO EN ESTA COMPUTADORA') : S.prog.f > 0 ? i18n('BARRIDO {0} %', pct) : i18n('BARRIDO'), cx, cy + 74, { tam: 10, alin: 'center', col: '#b6ffd2' });
+    if (S.flash > .05) texto(i18n('CAPTURA {0}', String(S.capturas).padStart(4, '0')), cx, cy - 64, { tam: 10.5, alin: 'center', peso: 500, col: `rgba(255,255,255,${S.flash})` });
     if (pip) {
       const [x, y, w, h] = pip;
       g2.strokeStyle = 'rgba(182,255,210,.7)'; g2.lineWidth = 1; g2.strokeRect(x + .5, y + .5, w - 1, h - 1);

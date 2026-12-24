@@ -974,7 +974,7 @@ class Generador(Extra):
         f = F.suelo(rej, prop, factor)
         self.tr.texto = i18n('{0}: calculando', nombre)
         extra = i18n(' Contenido de agua a 33 kPa: lo que el suelo retiene después de escurrir.') if k == 'retencion_s' else ''
-        return self.continuo(nombre, rej, base, lambda v: f(rej, v), paleta, unidad, dec, i18n('Media estimada de {0} cm de profundidad.{1} Es un modelo estadístico mundial, no un análisis del sitio.', h.replace("-", " a "), extra), nota='SoilGrids 2.0, 250 m.')
+        return self.continuo(nombre, rej, base, lambda v: f(rej, v), paleta, unidad, dec, i18n('Media estimada de {0} cm de profundidad.{1} Es un modelo estadístico mundial, no un análisis del sitio.', i18n('{0} a {1}', *h.split('-')), extra), nota='SoilGrids 2.0, 250 m.')
 
     def p_mosaico(self, rej, base):
         self.tr.etapa(i18n('Mosaico: revisando qué detalle hay aquí'))
