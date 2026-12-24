@@ -1,4 +1,4 @@
-<p align="center"><img src="https://cdn.jsdelivr.net/gh/CoriosDiAletheia/GeoMapLab@035ed400af0e3294174417f2d453bde52af6dfe1/docs/logo.svg" alt="Integrity Research Program" height="110"></p>
+<p align="center"><img src="https://cdn.jsdelivr.net/gh/CoriosDiAletheia/GeoMapLab@7aa1236eaa7a00d5df8a78dd1c88cd44084ed4c3/docs/logo.svg" alt="Integrity Research Program" height="110"></p>
 
 <h1 align="center">GeoMapLab</h1>
 
@@ -12,7 +12,7 @@ Developed by and for <a href="https://coriosdialetheia.github.io/integrity-resea
 <a href="LICENSE"><img src="https://img.shields.io/badge/license-GPL--3.0-1f4b35" alt="GPL-3.0"></a>
 </p>
 
-<p align="center"><img src="https://cdn.jsdelivr.net/gh/CoriosDiAletheia/GeoMapLab@035ed400af0e3294174417f2d453bde52af6dfe1/docs/demo.gif" width="800" alt="An area is outlined on a volcano, six maps are chosen, the satellite data arrives and the results appear on the terrain and as a technical sheet"></p>
+<p align="center"><img src="https://cdn.jsdelivr.net/gh/CoriosDiAletheia/GeoMapLab@7aa1236eaa7a00d5df8a78dd1c88cd44084ed4c3/docs/demo.gif" width="760" alt="An area is outlined on a volcano, six maps are chosen, the satellite data arrives and the results appear on the terrain and as a technical sheet"></p>
 
 <p align="center"><b><a href="https://github.com/CoriosDiAletheia/GeoMapLab/releases/download/v1.2.2/GeoMapLab-1.2.2-Windows.cmd">Windows</a> · <a href="https://github.com/CoriosDiAletheia/GeoMapLab/releases/download/v1.2.2/GeoMapLab-1.2.2-macOS.zip">macOS</a> · <a href="https://github.com/CoriosDiAletheia/GeoMapLab/releases/download/v1.2.2/GeoMapLab-1.2.2-Linux.sh">Linux</a></b><br>
 <sub>One file. No administrator rights and nothing to configure. <a href="#download">All versions and how to open them</a></sub></p>
@@ -23,40 +23,40 @@ Everything is calculated on your computer, with public data and without an accou
 
 **1. Outline an area.** Draw a polygon, rectangle, circle or strip, type coordinates, or import GeoJSON, KML, GPX or CSV. Give it a name.
 
-![Areas panel over a 3D view of a volcano](https://cdn.jsdelivr.net/gh/CoriosDiAletheia/GeoMapLab@035ed400af0e3294174417f2d453bde52af6dfe1/docs/areas.jpg)
+![Areas panel over a 3D view of a volcano](https://cdn.jsdelivr.net/gh/CoriosDiAletheia/GeoMapLab@7aa1236eaa7a00d5df8a78dd1c88cd44084ed4c3/docs/areas.jpg)
 
 **2. Choose the maps.** 51 of them, in nine groups: imagery, terrain, water, climate, vegetation and land use, surface minerals, infrastructure, soil, suitability and risk. Each one tells you its resolution, its download size and its limits before you start.
 
-![Maps panel with the list of maps](https://cdn.jsdelivr.net/gh/CoriosDiAletheia/GeoMapLab@035ed400af0e3294174417f2d453bde52af6dfe1/docs/maps.jpg)
+![Maps panel with the list of maps](https://cdn.jsdelivr.net/gh/CoriosDiAletheia/GeoMapLab@7aa1236eaa7a00d5df8a78dd1c88cd44084ed4c3/docs/maps.jpg)
 
 **3. Use them.** See each result on the 3D terrain, or open its folder: clean images, technical sheets, GeoTIFF with the measured values for QGIS, and tables.
 
-![Results panel with a map placed on the terrain](https://cdn.jsdelivr.net/gh/CoriosDiAletheia/GeoMapLab@035ed400af0e3294174417f2d453bde52af6dfe1/docs/results.jpg)
+![Results panel with a map placed on the terrain](https://cdn.jsdelivr.net/gh/CoriosDiAletheia/GeoMapLab@7aa1236eaa7a00d5df8a78dd1c88cd44084ed4c3/docs/results.jpg)
 
 ## What the maps look like
 
-![Twelve maps of Colima volcano: natural color, shaded relief, slope, aspect, infrared, geological composite, vegetation, land cover, wetness, channels, foundations and lineaments](https://cdn.jsdelivr.net/gh/CoriosDiAletheia/GeoMapLab@035ed400af0e3294174417f2d453bde52af6dfe1/docs/maps-volcano.jpg)
+![Twelve maps of Colima volcano: natural color, shaded relief, slope, aspect, infrared, geological composite, vegetation, land cover, wetness, channels, foundations and lineaments](https://cdn.jsdelivr.net/gh/CoriosDiAletheia/GeoMapLab@7aa1236eaa7a00d5df8a78dd1c88cd44084ed4c3/docs/maps-volcano.jpg)
 
-![Four maps of Manzanillo Bay: natural color, land cover, surface water and infrastructure](https://cdn.jsdelivr.net/gh/CoriosDiAletheia/GeoMapLab@035ed400af0e3294174417f2d453bde52af6dfe1/docs/maps-coast.jpg)
+![Four maps of Manzanillo Bay: natural color, land cover, surface water and infrastructure](https://cdn.jsdelivr.net/gh/CoriosDiAletheia/GeoMapLab@7aa1236eaa7a00d5df8a78dd1c88cd44084ed4c3/docs/maps-coast.jpg)
 
-![Four maps of the Grand Canyon: natural color, shaded relief, surface temperature and geological composite](https://cdn.jsdelivr.net/gh/CoriosDiAletheia/GeoMapLab@035ed400af0e3294174417f2d453bde52af6dfe1/docs/maps-canyon.jpg)
+![Four maps of the Grand Canyon: natural color, shaded relief, surface temperature and geological composite](https://cdn.jsdelivr.net/gh/CoriosDiAletheia/GeoMapLab@7aa1236eaa7a00d5df8a78dd1c88cd44084ed4c3/docs/maps-canyon.jpg)
 
 ## Ready to print, cite and check
 
 Every map is also a technical sheet with its grid, scale, legend, source, license, capture date and resolution. The area report puts terrain, land cover, climate, soil, geology, earthquakes, infrastructure and your maps in one PDF.
 
-![A technical sheet and pages of an area report](https://cdn.jsdelivr.net/gh/CoriosDiAletheia/GeoMapLab@035ed400af0e3294174417f2d453bde52af6dfe1/docs/sheet-and-report.jpg)
+![A technical sheet and pages of an area report](https://cdn.jsdelivr.net/gh/CoriosDiAletheia/GeoMapLab@7aa1236eaa7a00d5df8a78dd1c88cd44084ed4c3/docs/sheet-and-report.jpg)
 
 ## Also inside
 
 <table>
 <tr>
-<td width="50%" valign="top"><img src="https://cdn.jsdelivr.net/gh/CoriosDiAletheia/GeoMapLab@035ed400af0e3294174417f2d453bde52af6dfe1/docs/infrastructure.jpg" alt="Infrastructure panel with its categories"><br><br><b>Infrastructure of Mexico, offline.</b> 1.6 million OpenStreetMap features to filter, search, measure and export.</td>
-<td width="50%" valign="top"><img src="https://cdn.jsdelivr.net/gh/CoriosDiAletheia/GeoMapLab@035ed400af0e3294174417f2d453bde52af6dfe1/docs/site.jpg" alt="Details of a site: elevation profile, geology and soil"><br><br><b>Details of any point.</b> Elevation profile, geology, soil, climate, volcanoes, earthquakes, mines, and past and future satellite photos.</td>
+<td width="50%" valign="top"><img src="https://cdn.jsdelivr.net/gh/CoriosDiAletheia/GeoMapLab@7aa1236eaa7a00d5df8a78dd1c88cd44084ed4c3/docs/infrastructure.jpg" alt="Infrastructure panel with its categories"><br><br><b>Infrastructure of Mexico, offline.</b> 1.6 million OpenStreetMap features to filter, search, measure and export.</td>
+<td width="50%" valign="top"><img src="https://cdn.jsdelivr.net/gh/CoriosDiAletheia/GeoMapLab@7aa1236eaa7a00d5df8a78dd1c88cd44084ed4c3/docs/site.jpg" alt="Details of a site: elevation profile, geology and soil"><br><br><b>Details of any point.</b> Elevation profile, geology, soil, climate, volcanoes, earthquakes, mines, and past and future satellite photos.</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><img src="https://cdn.jsdelivr.net/gh/CoriosDiAletheia/GeoMapLab@035ed400af0e3294174417f2d453bde52af6dfe1/docs/satellite.jpg" alt="Simulation of a satellite capturing the area"><br><br><b>See where the data comes from.</b> While you wait, a simulation follows the satellite of each map with the real position of the sun.</td>
-<td width="50%" valign="top"><img src="https://cdn.jsdelivr.net/gh/CoriosDiAletheia/GeoMapLab@035ed400af0e3294174417f2d453bde52af6dfe1/docs/night.jpg" alt="Night theme"><br><br><b>Day and night themes</b>, in English and Spanish.</td>
+<td width="50%" valign="top"><img src="https://cdn.jsdelivr.net/gh/CoriosDiAletheia/GeoMapLab@7aa1236eaa7a00d5df8a78dd1c88cd44084ed4c3/docs/satellite.jpg" alt="Simulation of a satellite capturing the area"><br><br><b>See where the data comes from.</b> While you wait, a simulation follows the satellite of each map with the real position of the sun.</td>
+<td width="50%" valign="top"><img src="https://cdn.jsdelivr.net/gh/CoriosDiAletheia/GeoMapLab@7aa1236eaa7a00d5df8a78dd1c88cd44084ed4c3/docs/night.jpg" alt="Night theme"><br><br><b>Day and night themes</b>, in English and Spanish.</td>
 </tr>
 </table>
 
@@ -167,6 +167,10 @@ python installers/check.py
 ```
 
 GitHub Actions does this on Windows, macOS and Linux with every change. The internal names and comments in the code are in Spanish, the language it was written in; visible texts go through `i18n()` and `locales/en.json`.
+
+## Cite it
+
+Use **Cite this repository** at the top of this page, or [CITATION.cff](CITATION.cff). Cite also the data sources named on each map.
 
 ## License
 
