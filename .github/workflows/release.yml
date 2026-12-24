@@ -1,0 +1,29 @@
+name: Release
+
+# Pushing a tag such as v1.2.2 builds the one-file installers of that version and publishes them.
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - run: python3 installers/scan.py --history
+      - name: Build and publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          set -eu
+          V="${TAG#v}"
+          python3 installers/build.py "$V"
+          cp installers/install.ps1 "dist/$V/"
+          LATEST=false
+          [ "$V" = "$(cat installers/latest.txt)" ] && LATEST=true
+          gh release create "$TAG" dist/"$V"/* --title "GeoMapLab $V" --notes-file "versions/$V/README.md" --latest="$LATEST"

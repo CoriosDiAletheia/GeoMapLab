@@ -1,0 +1,91 @@
+#!/bin/sh
+# GeoMapLab @VERSION@ - Integrity Research Program - GPL-3.0
+# One file for macOS and Linux. It carries the whole program (at the end, compressed), installs it for the current
+# user only, adds an icon and opens it. No administrator rights. Source: https://github.com/@REPO@
+#
+#   GML_SILENT=1   do not open the app when finished
+#   GML_DIR=...    install somewhere else
+set -eu
+
+VERSION='@VERSION@'
+UV_VERSION='@UV_VERSION@'
+SELF=$0
+OS=$(uname -s)
+ARCH=$(uname -m)
+
+say() { printf '  %s\n' "$*"; }
+fail() {
+  printf '\n  GeoMapLab was not installed: %s\n' "$*" >&2
+  if [ -z "${GML_SILENT:-}" ] && [ -t 0 ]; then printf '  Press Enter to close. '; read -r _ || true; fi
+  exit 1
+}
+
+case "$OS" in
+  Darwin) BASE="$HOME/Library/Application Support/GeoMapLab" ;;
+  Linux) BASE="${XDG_DATA_HOME:-$HOME/.local/share}/geomaplab" ;;
+  *) fail "this file is for macOS and Linux. On Windows use the .cmd file." ;;
+esac
+DEST="${GML_DIR:-$BASE/$VERSION}"
+
+printf '\n  GeoMapLab %s - Integrity Research Program\n\n' "$VERSION"
+say "Installing in $DEST"
+
+for c in curl tar base64; do command -v "$c" >/dev/null 2>&1 || fail "the command '$c' is missing. Install it and try again."; done
+TMP=$(mktemp -d)
+trap 'rm -rf "$TMP"' EXIT INT TERM
+
+# ---- the program: everything after the marker line
+LINE=$(awk '/^__PROGRAM__$/ { print NR + 1; exit }' "$SELF")
+[ -n "$LINE" ] || fail "the file is incomplete. Download it again."
+mkdir -p "$TMP/app"
+tail -n +"$LINE" "$SELF" | base64 -d 2>/dev/null > "$TMP/app.tgz" || tail -n +"$LINE" "$SELF" | base64 -D > "$TMP/app.tgz" || fail "the file is incomplete. Download it again."
+sum() { if command -v sha256sum >/dev/null 2>&1; then sha256sum "$1" | cut -d' ' -f1; else shasum -a 256 "$1" | cut -d' ' -f1; fi; }
+[ "$(sum "$TMP/app.tgz")" = '@SHA_TGZ@' ] || fail "the file is damaged. Download it again."
+tar -xzf "$TMP/app.tgz" -C "$TMP/app"
+
+mkdir -p "$DEST"
+# an update replaces the program and keeps your areas, settings and results
+for f in "$TMP/app"/* "$TMP/app"/.[!.]*; do
+  [ -e "$f" ] || continue
+  n=$(basename "$f")
+  rm -rf "${DEST:?}/$n"
+  mv "$f" "$DEST/$n"
+done
+
+# ---- Python: a private copy managed by uv, so nothing on your system changes
+UV=''
+if command -v uv >/dev/null 2>&1; then UV=$(command -v uv); elif [ -x "$BASE/uv/uv" ]; then UV="$BASE/uv/uv"; fi
+if [ -z "$UV" ]; then
+  case "$OS-$ARCH" in
+    Darwin-arm64) T=aarch64-apple-darwin; H='@SHA_aarch64-apple-darwin@' ;;
+    Darwin-x86_64) T=x86_64-apple-darwin; H='@SHA_x86_64-apple-darwin@' ;;
+    Linux-x86_64) T=x86_64-unknown-linux-gnu; H='@SHA_x86_64-unknown-linux-gnu@' ;;
+    Linux-aarch64 | Linux-arm64) T=aarch64-unknown-linux-gnu; H='@SHA_aarch64-unknown-linux-gnu@' ;;
+    *) fail "there is no Python build for $OS $ARCH." ;;
+  esac
+  say 'Downloading the Python manager (uv, about 20 MB)...'
+  curl -fsSL --retry 3 -o "$TMP/uv.tgz" "https://github.com/astral-sh/uv/releases/download/$UV_VERSION/uv-$T.tar.gz" || fail 'no connection to github.com.'
+  [ "$(sum "$TMP/uv.tgz")" = "$H" ] || fail 'the Python manager arrived damaged. Try again.'
+  mkdir -p "$BASE/uv"
+  tar -xzf "$TMP/uv.tgz" -C "$BASE/uv" --strip-components 1
+  UV="$BASE/uv/uv"
+fi
+
+say 'Installing Python and the libraries. This takes a few minutes...'
+export UV_PYTHON_INSTALL_DIR="$BASE/python" UV_PYTHON_PREFERENCE=only-managed UV_NO_PROGRESS=1 UV_LINK_MODE=copy
+"$UV" venv --quiet --clear --python 3.13 "$DEST/.venv" || fail 'Python could not be installed.'
+"$UV" pip install --quiet --python "$DEST/.venv/bin/python" --only-binary :all: -r "$DEST/requirements.txt" || fail 'a library is not available for this computer. The message above says which one.'
+if [ -f "$DEST/requirements-optional.txt" ]; then
+  "$UV" pip install --quiet --python "$DEST/.venv/bin/python" --only-binary :all: -r "$DEST/requirements-optional.txt" || say 'An optional library (interactive 3D) is not available here. Everything else works.'
+fi
+
+say 'Creating the icon...'
+"$DEST/.venv/bin/python" "$DEST/shortcuts.py" | sed 's/^/    /' || fail 'the icon could not be created.'
+
+printf '\n  Done. Open "GeoMapLab %s" from the icon on your desktop or in your applications.\n\n' "$VERSION"
+if [ -z "${GML_SILENT:-}" ]; then
+  ENTRY=$("$DEST/.venv/bin/python" -c 'import json,sys; print(json.load(open(sys.argv[1]))["entry"])' "$DEST/geomaplab.json")
+  if [ "$OS" = Darwin ]; then open "$HOME/Applications/GeoMapLab $VERSION.app"; else (cd "$DEST" && nohup "$DEST/.venv/bin/python" -W ignore "$DEST/$ENTRY" >/dev/null 2>&1 &); fi
+fi
+exit 0
+__PROGRAM__

@@ -1,0 +1,93 @@
+# GeoMapLab @VERSION@ - Integrity Research Program - GPL-3.0. Source: https://github.com/@REPO@
+# It runs from the .cmd file that carries it. Installs for the current user only, adds an icon and opens the app.
+#   GML_SILENT=1   do not ask or open anything      GML_DIR=...   install somewhere else
+$ErrorActionPreference = 'Stop'
+$ProgressPreference = 'SilentlyContinue'
+[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
+$version = '@VERSION@'
+$base = Join-Path $env:LOCALAPPDATA 'Programs\GeoMapLab'
+$dest = if ($env:GML_DIR) { $env:GML_DIR } else { Join-Path $base $version }
+$silent = [bool]$env:GML_SILENT
+function Say($t) { Write-Host "  $t" }
+
+function Find-Python {
+  # 64-bit Python 3.13 or 3.12 from python.org (the Microsoft Store one cannot run the app without a console)
+  $c = @()
+  foreach ($h in 'HKCU:', 'HKLM:') { foreach ($v in '3.13', '3.12') {
+    $k = "$h\Software\Python\PythonCore\$v\InstallPath"
+    if (Test-Path $k) { $p = (Get-ItemProperty $k).ExecutablePath; if ($p) { $c += $p } }
+  } }
+  $c += Join-Path $base 'python\python.exe'
+  foreach ($p in $c) {
+    if ((Test-Path $p) -and ($p -notmatch 'WindowsApps')) {
+      $r = & $p -c "import sys,struct,venv,tkinter;print(struct.calcsize('P')*8, sys.version_info[0:2] in ((3,12),(3,13)))" 2>$null
+      if ($LASTEXITCODE -eq 0 -and $r -eq '64 True') { return $p }
+    }
+  }
+}
+
+function Install-Python {
+  $file = Join-Path $env:TEMP 'geomaplab-python-@PY_VERSION@.exe'
+  Say 'Downloading Python @PY_VERSION@ from python.org (about 28 MB)...'
+  Invoke-WebRequest 'https://www.python.org/ftp/python/@PY_VERSION@/python-@PY_VERSION@-amd64.exe' -OutFile $file -UseBasicParsing
+  $s = Get-AuthenticodeSignature $file
+  if ($s.Status -ne 'Valid' -or $s.SignerCertificate.Subject -notmatch 'O=Python Software Foundation') { Remove-Item $file; throw 'The Python installer is not signed by the Python Software Foundation.' }
+  Say 'Installing Python for your user...'
+  $p = Start-Process $file -ArgumentList '/quiet', 'InstallAllUsers=0', "TargetDir=`"$(Join-Path $base 'python')`"", 'Include_launcher=0', 'Include_test=0', 'Include_doc=0', 'Shortcuts=0', 'PrependPath=0', 'AssociateFiles=0' -Wait -PassThru
+  Remove-Item $file -ErrorAction SilentlyContinue
+  if ($p.ExitCode -ne 0) { throw "The Python installer answered $($p.ExitCode)." }
+}
+
+try {
+  Write-Host "`n  GeoMapLab $version - Integrity Research Program`n"
+  Say "Installing in $dest"
+  $all = [IO.File]::ReadAllText($env:GML_SELF)
+  $i = $all.LastIndexOf('::' + 'PROGRAM' + '::')
+  if ($i -lt 0) { throw 'The file is incomplete. Download it again.' }
+  $zip = [Convert]::FromBase64String(($all.Substring($i + 11) -replace '(?m)^::', ''))
+  $sha = [BitConverter]::ToString([Security.Cryptography.SHA256]::Create().ComputeHash($zip)).Replace('-', '').ToLower()
+  if ($sha -ne '@SHA_ZIP@') { throw 'The file is damaged. Download it again.' }
+
+  $python = Find-Python
+  if (-not $python) { Install-Python; $python = Find-Python; if (-not $python) { throw 'Python was installed but could not be found.' } }
+
+  # an update replaces the program and keeps your areas, settings and results
+  New-Item -ItemType Directory -Force $dest | Out-Null
+  Add-Type -AssemblyName System.IO.Compression, System.IO.Compression.FileSystem
+  $z = New-Object IO.Compression.ZipArchive((New-Object IO.MemoryStream(, $zip)))
+  $root = [IO.Path]::GetFullPath($dest) + '\'
+  foreach ($e in $z.Entries) {
+    if (-not $e.Name) { continue }
+    $to = [IO.Path]::GetFullPath((Join-Path $dest $e.FullName))
+    if (-not $to.StartsWith($root)) { throw 'The file contains a path that is not allowed.' }
+    New-Item -ItemType Directory -Force (Split-Path $to) | Out-Null
+    [IO.Compression.ZipFileExtensions]::ExtractToFile($e, $to, $true)
+  }
+  $z.Dispose()
+
+  $venv = Join-Path $dest '.venv'
+  $vpy = Join-Path $venv 'Scripts\python.exe'
+  if (-not (Test-Path $vpy)) { & $python -m venv $venv; if ($LASTEXITCODE) { throw 'The Python environment could not be created.' } }
+  Say 'Installing the libraries. This takes a few minutes...'
+  & $vpy -m pip install -q --disable-pip-version-check --only-binary=:all: -r (Join-Path $dest 'requirements.txt')
+  if ($LASTEXITCODE) { throw 'The libraries could not be installed. The message above says why.' }
+  $opt = Join-Path $dest 'requirements-optional.txt'
+  if (Test-Path $opt) {
+    & $vpy -m pip install -q --disable-pip-version-check --only-binary=:all: -r $opt
+    if ($LASTEXITCODE) { Say 'An optional library (interactive 3D) could not be installed. Everything else works.' }
+  }
+  Say 'Creating the icon...'
+  & $vpy (Join-Path $dest 'shortcuts.py') | ForEach-Object { if ($_) { Say "  $_" } }
+  if ($LASTEXITCODE) { throw 'The icon could not be created.' }
+  Write-Host "`n  Done. Open `"GeoMapLab $version`" from the icon on your desktop or in the Start menu.`n"
+  if (-not $silent) {
+    $app = Get-Content (Join-Path $dest 'geomaplab.json') -Raw | ConvertFrom-Json
+    Start-Process (Join-Path $venv 'Scripts\pythonw.exe') -ArgumentList "`"$(Join-Path $dest $app.entry)`"" -WorkingDirectory $dest
+    Start-Sleep 4
+  }
+  exit 0
+} catch {
+  Write-Host "`n  GeoMapLab was not installed: $($_.Exception.Message)`n" -ForegroundColor Red
+  if (-not $silent) { Read-Host '  Press Enter to close' | Out-Null }
+  exit 1
+}
