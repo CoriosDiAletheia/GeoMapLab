@@ -257,12 +257,15 @@ class Corrida:
 
     def _abrir(self):
         self._clave = secrets.token_urlsafe(18)
-        self._p = subprocess.Popen([sistema.python(), '-W', 'ignore', '-m', 'motor.temporal', str(self.dir)], cwd=RAIZ, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True,
-                                   env={**os.environ, 'GML_CLAVE_D': self._clave, 'GML_PADRE': str(os.getpid()), 'PYTHONUTF8': '1'}, creationflags=getattr(subprocess, 'CREATE_NO_WINDOW', 0) | getattr(subprocess, 'BELOW_NORMAL_PRIORITY_CLASS', 0))
-        n = self._p.stdout.readline().strip()
+        with open(self.dir / 'descargador.log', 'w', encoding='utf-8', errors='replace') as reg:
+            p = sistema.lanzar('motor.temporal', RAIZ, {'GML_CLAVE_D': self._clave, 'GML_PADRE': str(os.getpid())}, str(self.dir), stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=reg, text=True)
+        n = p.stdout.readline().strip()
         if not n.isdigit():
+            p.kill()
+            print('descargador:', p.wait(), (self.dir / 'descargador.log').read_text(encoding='utf-8', errors='replace')[-2000:], file=sys.stderr, flush=True)     # va a taller.log
+            p.stdout.close()
             raise RuntimeError(i18n('No pudo abrir el descargador. Vuelve a ejecutar «Instalar GeoMapLab.cmd».'))
-        self._puerto = int(n)
+        self._p, self._puerto = p, int(n)
 
     def direccion(self, url: str) -> str:
         """Dirección local de ese archivo. Los permisos de Planetary Computer caducan: el archivo es el mismo aunque cambie la firma."""

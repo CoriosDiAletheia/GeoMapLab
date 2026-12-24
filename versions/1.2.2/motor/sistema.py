@@ -7,6 +7,9 @@ import sys
 from pathlib import Path
 
 WIN, MAC = os.name == 'nt', sys.platform == 'darwin'
+# En macOS, duplicar un proceso que ya usó el llavero o la red del sistema mata al duplicado antes de empezar.
+# Sin cerrar archivos ni cambiar de carpeta, Python usa posix_spawn, que no duplica nada. Los archivos de Python no se heredan de todos modos.
+DIRECTO = {'close_fds': False} if MAC else {}
 
 
 def abrir(ruta) -> None:
@@ -14,7 +17,7 @@ def abrir(ruta) -> None:
     if WIN:
         os.startfile(ruta)
     else:
-        subprocess.Popen(['open' if MAC else 'xdg-open', str(ruta)], stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, start_new_session=True)
+        subprocess.Popen(['/usr/bin/open' if MAC else 'xdg-open', str(ruta)], stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, **(DIRECTO or {'start_new_session': True}))
 
 
 def navegador():
@@ -54,7 +57,7 @@ def aviso(texto: str) -> None:
             import ctypes
             ctypes.windll.user32.MessageBoxW(0, texto, 'GeoMapLab', 0x10)
         elif MAC:
-            subprocess.run(['osascript', '-e', 'on run a', '-e', 'display alert "GeoMapLab" message (item 1 of a)', '-e', 'end run', texto], timeout=600, check=False)
+            subprocess.run(['/usr/bin/osascript', '-e', 'on run a', '-e', 'display alert "GeoMapLab" message (item 1 of a)', '-e', 'end run', texto], timeout=600, check=False, **DIRECTO)
         else:
             for c in (['zenity', '--error', '--no-markup', '--text', texto], ['kdialog', '--error', texto], ['notify-send', 'GeoMapLab', texto]):
                 if shutil.which(c[0]):
@@ -69,6 +72,14 @@ def python() -> str:
     p = Path(sys.executable)
     q = p.with_name('python.exe')
     return str(q if WIN and q.exists() else p)
+
+
+def lanzar(modulo: str, raiz: Path, entorno: dict, *args, **kw) -> subprocess.Popen:
+    """Abre otro proceso del programa. En Windows, sin consola y con prioridad baja."""
+    orden, e = [python(), '-W', 'ignore', '-m', modulo, *args], {**os.environ, 'PYTHONUTF8': '1', **entorno}
+    if MAC:
+        return subprocess.Popen(orden, env={**e, 'PYTHONPATH': str(raiz)}, **DIRECTO, **kw)
+    return subprocess.Popen(orden, cwd=raiz, env=e, creationflags=getattr(subprocess, 'CREATE_NO_WINDOW', 0) | getattr(subprocess, 'BELOW_NORMAL_PRIORITY_CLASS', 0), **kw)
 
 
 def bajar_prioridad() -> None:
@@ -112,7 +123,7 @@ def memoria_libre_mb() -> float:
             ctypes.windll.kernel32.GlobalMemoryStatusEx(ctypes.byref(e))
             return e.libre / 1048576
         if MAC:
-            t = subprocess.run(['vm_stat'], capture_output=True, text=True, timeout=10).stdout
+            t = subprocess.run(['/usr/bin/vm_stat'], capture_output=True, text=True, timeout=10, **DIRECTO).stdout
             pagina = int(t.split('page size of ')[1].split()[0])
             n = {l.split(':')[0]: int(l.split(':')[1].strip(' .')) for l in t.splitlines()[1:] if ':' in l and l.split(':')[1].strip(' .').isdigit()}
             return sum(n.get(f'Pages {k}', 0) for k in ('free', 'inactive', 'speculative', 'purgeable')) * pagina / 1048576

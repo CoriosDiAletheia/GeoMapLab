@@ -102,7 +102,20 @@ def browser_version(version, where, py):
         done = (j.get('resultado') or {})
         made = sorted(results.rglob('1_graphics/*.png'))
         print(f'[{version}] maps: {j["estado"]} {len(made)} of 4 in {round(time.time() - start)} s {j["error"]} {done.get("fallos")}')
+        if len(made) != 4:
+            print(*(f'--- {f.name}\n{f.read_text(encoding="utf-8", errors="replace")[-3000:]}' for f in (where / 'datos').glob('*.log')), sep='\n')
         assert j['estado'] == 'listo' and len(made) == 4 and any('ELEVATION' in f.name for f in made), j
+        call('reporte', {'area': a['id'], 'opciones': {'distancias_m': [1000], 'mapas': True}})
+        start, stages = time.time(), {}
+        while (j := call('trabajo'))['estado'] == 'activo' and time.time() - start < 900:
+            stages[j['texto']] = stages.get(j['texto'], 0) + 1
+            time.sleep(1)
+        slow = max(stages, key=stages.get, default='')
+        html, pdf = list(results.rglob('4_reports/*/report.html')), list(results.rglob('4_reports/*/report.pdf'))
+        print(f'[{version}] report: {j["estado"]} in {round(time.time() - start)} s {j["error"]} html {len(html)} pdf {len(pdf)}; longest: {slow} ({stages.get(slow)} s)')
+        assert j['estado'] == 'listo' and html and '<html lang="en">' in html[0].read_text(encoding='utf-8')
+        browser = subprocess.run([str(py), '-c', 'from motor.sistema import navegador; print(navegador() or "")'], cwd=where, capture_output=True, text=True).stdout.strip()
+        assert pdf or not browser, f'there is a browser ({browser}) but no PDF'
         page = urllib.request.urlopen('http://127.0.0.1:46120/idioma.js', timeout=30).read().decode()
         assert '"idioma": "en"' in page
     finally:

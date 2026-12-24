@@ -16,7 +16,7 @@ import numpy as np
 import rasterio
 from shapely.geometry import Point, mapping, shape
 
-from .sistema import navegador
+from .sistema import DIRECTO, navegador
 from .idioma import actual, i18n, tipo
 from . import VERSION, opentopo
 from . import areas as A
@@ -270,7 +270,7 @@ h2{{font:800 20pt/1.1 Titulos;color:#1f4b35;margin:30px 0 8px;break-after:avoid}
     if nav:
         perfil = Path(tempfile.mkdtemp(prefix='gml_'))
         try:
-            subprocess.run([str(nav), '--headless=new', '--disable-gpu', '--no-first-run', f'--user-data-dir={perfil}', '--no-pdf-header-footer', f'--print-to-pdf={pdf}', ruta.as_uri()], timeout=120, capture_output=True, creationflags=getattr(subprocess, 'CREATE_NO_WINDOW', 0))
+            subprocess.run([str(nav), '--headless=new', '--disable-gpu', '--no-first-run', f'--user-data-dir={perfil}', '--no-pdf-header-footer', f'--print-to-pdf={pdf}', ruta.as_uri()], timeout=120, capture_output=True, creationflags=getattr(subprocess, 'CREATE_NO_WINDOW', 0), **DIRECTO)
         except (OSError, subprocess.SubprocessError):
             pass
         finally:

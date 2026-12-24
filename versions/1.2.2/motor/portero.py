@@ -8,7 +8,6 @@ import os
 import secrets
 import shutil
 import subprocess
-import sys
 import threading
 import time
 import urllib.parse
@@ -57,8 +56,7 @@ class Taller:
         self.clave = secrets.token_urlsafe(24)
         reg = open(DATOS / 'taller.log', 'w', encoding='utf-8', errors='replace')
         # prioridad baja: un cálculo largo no entorpece la ventana ni lo demás que tengas abierto
-        self.p = subprocess.Popen([sistema.python(), '-W', 'ignore', '-m', 'motor.taller'], cwd=RAIZ, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=reg, text=True,
-                                  env={**os.environ, 'GML_CLAVE': self.clave, 'GML_PADRE': str(os.getpid()), 'GML_IDIOMA': idioma.actual(), 'PYTHONUTF8': '1'}, creationflags=getattr(subprocess, 'CREATE_NO_WINDOW', 0) | getattr(subprocess, 'BELOW_NORMAL_PRIORITY_CLASS', 0))
+        self.p = sistema.lanzar('motor.taller', RAIZ, {'GML_CLAVE': self.clave, 'GML_PADRE': str(os.getpid()), 'GML_IDIOMA': idioma.actual()}, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=reg, text=True)
         reg.close()
         linea = self.p.stdout.readline().strip()
         if not linea.isdigit():
