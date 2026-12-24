@@ -126,10 +126,15 @@ def generar(tr: Trabajo, area: dict, o: dict) -> dict:
         tr.mision = 'temp'
         rc = Rejilla(*g.buffer(.012).bounds, max(1000, p))
         v = next(iter([rasterio.windows.Window(0, 0, rc.w, rc.h)]))
-        ll, tm = F.chelsa(rc, v, 'bio12'), F.chelsa(rc, v, 'bio1')
+        filas, aviso = [], ''
+        try:
+            ll, tm = F.chelsa(rc, v, 'bio12'), F.chelsa(rc, v, 'bio1')
+            filas += [[i18n('Lluvia media anual, 1981 a 2010'), f'{num(np.nanmean(ll))} mm'], [i18n('Temperatura media anual, 1981 a 2010'), f'{np.nanmean(tm):.1f} °C']]
+            fuentes.append('chelsa')
+        except (RuntimeError, OSError) as x:                          # sin las medias, el resto del clima sigue siendo útil
+            aviso = str(x)
         fin = time.strftime('%Y-%m-%d', time.gmtime(time.time() - 6 * 86400))
         ini = time.strftime('%Y-%m-%d', time.gmtime(time.time() - 371 * 86400))
-        filas = [[i18n('Lluvia media anual, 1981 a 2010'), f'{num(np.nanmean(ll))} mm'], [i18n('Temperatura media anual, 1981 a 2010'), f'{np.nanmean(tm):.1f} °C']]
         try:
             d = diario(lat, lon, ini, fin)
             q = {k: x[np.isfinite(x)] for k, x in d.items() if k != 'fecha'}
@@ -138,8 +143,10 @@ def generar(tr: Trabajo, area: dict, o: dict) -> dict:
             fuentes.append('power')
         except (RuntimeError, OSError, KeyError, ValueError):
             pass
-        return tabla([i18n('Medida'), i18n('Valor')], filas, (1,)) + i18n('<p class=nota>Modelos climáticos de 1 a 50 km, no una estación en el sitio. Los datos recientes son del centro del área.</p>')
-    parte(i18n('Clima y humedad'), i18n('Consultando el clima'), clima, ['chelsa'])
+        if not filas:
+            raise RuntimeError(aviso or i18n('sin datos de clima'))
+        return tabla([i18n('Medida'), i18n('Valor')], filas, (1,)) + (f'<p class=aviso>{e(aviso)}</p>' if aviso else '') + i18n('<p class=nota>Modelos climáticos de 1 a 50 km, no una estación en el sitio. Los datos recientes son del centro del área.</p>')
+    parte(i18n('Clima y humedad'), i18n('Consultando el clima'), clima)
 
     def suelo():
         rs = Rejilla(*g.buffer(.004).bounds, max(250, p))

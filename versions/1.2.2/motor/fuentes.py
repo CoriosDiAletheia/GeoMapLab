@@ -6,7 +6,7 @@ import math
 import threading
 import time
 from collections import Counter, defaultdict
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import ThreadPoolExecutor, as_completed
 
 import numpy as np
 import rasterio
@@ -120,8 +120,35 @@ def agua_historica(rej, v):
     return np.clip(a, 0, 100)
 
 
+_contesta: dict[str, tuple[float, bool]] = {}
+_contesta_lock = threading.Lock()
+
+
+def contesta(url, segundos=8):
+    """¿Ese servidor entrega datos ahora? Se le pregunta seis veces a la vez, porque uno saturado deja colgadas solo algunas, y se recuerda dos minutos."""
+    import requests
+    servidor = url.split('/')[2]
+    with _contesta_lock:
+        t, bien = _contesta.get(servidor, (0, False))
+        if time.time() - t < 120:
+            return bien
+
+        def toca(_):
+            try:
+                return requests.get(url, headers={'Range': 'bytes=0-1023'}, timeout=segundos, stream=True).status_code < 500
+            except requests.RequestException:
+                return False
+        ex = ThreadPoolExecutor(6)
+        bien = any(f.result() for f in as_completed([ex.submit(toca, i) for i in range(6)]))
+        ex.shutdown(wait=False)
+        _contesta[servidor] = time.time(), bien
+        return bien
+
+
 def chelsa(rej, v, variable):
     u = f'https://os.zhdk.cloud.switch.ch/chelsav2/GLOBAL/climatologies/1981-2010/bio/CHELSA_{variable}_1981-2010_V.2.1.tif'
+    if not contesta(u):                                              # caído, sus reintentos tardarían media hora
+        raise RuntimeError(i18n('El servidor de clima CHELSA no responde ahora. Vuelve a intentarlo más tarde.'))
     a = leer(u, rej, v, nodata=65535)                                # el archivo no declara su valor vacío; 65535 es el tope de uint16
     return a * .1 - (273.15 if variable == 'bio1' else 0)
 

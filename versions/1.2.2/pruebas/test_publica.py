@@ -239,5 +239,29 @@ class OpenTopography(ConLlavero):
         self.assertIsNone(e.exception.__cause__)
 
 
+
+class ServidorCaido(unittest.TestCase):
+    """Un servidor que acepta la conexión y nunca contesta no debe detener un reporte."""
+
+    def test_se_nota_pronto(self):
+        import socket
+        import time
+        from motor import fuentes as F
+        with socket.create_server(('127.0.0.1', 0)) as mudo:
+            t = time.time()
+            self.assertFalse(F.contesta(f'http://127.0.0.1:{mudo.getsockname()[1]}/x', 1))
+            self.assertLess(time.time() - t, 6)
+
+    def test_chelsa_avisa_sin_esperar(self):
+        from motor import fuentes as F
+        antes = F.contesta
+        F.contesta = lambda u, segundos=8: False
+        try:
+            with self.assertRaisesRegex(RuntimeError, 'CHELSA'):
+                F.chelsa(None, None, 'bio12')
+        finally:
+            F.contesta = antes
+
+
 if __name__ == '__main__':
     unittest.main()

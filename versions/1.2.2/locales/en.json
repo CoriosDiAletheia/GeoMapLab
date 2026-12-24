@@ -86,6 +86,8 @@
 "No hay tomas Sentinel-1 en ese periodo. Amplía las fechas.": "There are no Sentinel-1 scenes in that period. Widen the dates.",
 "Solo hay {0} fechas de radar: hacen falta 5. Amplía las fechas.": "Only {0} radar dates are available and 5 are needed. Widen the dates.",
 "La zona está vacía.": "The zone is empty.",
+"El servidor de clima CHELSA no responde ahora. Vuelve a intentarlo más tarde.": "The CHELSA climate server is not responding right now. Try again later.",
+"sin datos de clima": "no climate data",
 "No pude leer {0}. Revisa la conexión y vuelve a intentarlo.": "{0} could not be read. Check your connection and try again.",
 "Fuente sin valor de «sin dato»: fuera de su orilla se leería como cero.": "Source without a “no data” value: beyond its edge it would be read as zero.",
 "El polígono es más pequeño que unas pocas celdas del relieve.": "The polygon is smaller than a few elevation cells.",
