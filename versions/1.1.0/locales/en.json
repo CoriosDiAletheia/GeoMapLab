@@ -4,7 +4,7 @@
 "Si acabas de copiar la carpeta a otra computadora, ejecuta primero «Instalar GeoMapLab.cmd».": "If you just copied this folder to another computer, run the installer first.",
 "¿Quitar GeoMapLab del menú Inicio, del escritorio y de la lista de aplicaciones?\n\nTus mapas, tus áreas y la carpeta del programa no se borran.": "Remove GeoMapLab from the Start menu, the desktop and the list of apps?\n\nYour maps, your areas and the program folder are not deleted.",
 "Listo. El programa y tus datos siguen en:\n{0}\n\nSi ya no los quieres, borra esa carpeta a mano.": "Done. The program and your data are still in:\n{0}\n\nIf you no longer want them, delete that folder yourself.",
-"Escribe la ruta completa de la carpeta, por ejemplo D:\\Mapas.": "Enter the full path of the folder, for example D:\\Maps.",
+"Escribe la ruta completa de la carpeta, por ejemplo {0}.": "Enter the full path of the folder, for example {0}.",
 "No puedo guardar en «{0}». Revisa que el disco esté conectado y que tengas permiso de escribir ahí.": "Cannot save to “{0}”. Check that the drive is connected and that you are allowed to write there.",
 "Resultados": "Results",
 "La carpeta de resultados «{0}» no está disponible. Conecta ese disco o elige otra en Ajustes.": "The results folder “{0}” is not available. Connect that drive or choose another folder in Settings.",

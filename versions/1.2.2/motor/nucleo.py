@@ -71,7 +71,7 @@ def guardar_config(cambios: dict) -> dict:
     if nuevo['resultados']:
         p = Path(nuevo['resultados'])
         if not p.is_absolute():
-            raise ValueError(i18n('Escribe la ruta completa de la carpeta, por ejemplo D:\\Mapas.'))
+            raise ValueError(i18n('Escribe la ruta completa de la carpeta, por ejemplo {0}.', 'D:\\Maps' if os.name == 'nt' else Path.home() / 'Maps'))
         try:
             p.mkdir(parents=True, exist_ok=True)
             prueba = p / f'.gml_{os.getpid()}'

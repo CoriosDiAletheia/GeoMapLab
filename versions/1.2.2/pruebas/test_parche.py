@@ -197,8 +197,8 @@ class Mensajes(unittest.TestCase):
         C.plan(self.a, ['ndvi'], {'desde': '2026-01-01', 'hasta': '2026-01-01', 'nubes': 0})
 
     def test_carpeta(self):
-        libre = next(l for l in 'QWXYZ' if not Path(f'{l}:/').exists())
-        with self.assertRaisesRegex(ValueError, 'disco'): N.guardar_config({'resultados': f'{libre}:\\nada\\x'})
+        imposible = next(f'{l}:\\nada\\x' for l in 'QWXYZ' if not Path(f'{l}:/').exists()) if os.name == 'nt' else '/dev/null/x'
+        with self.assertRaisesRegex(ValueError, 'disco'): N.guardar_config({'resultados': imposible})
         with self.assertRaisesRegex(ValueError, 'ruta completa'): N.guardar_config({'resultados': 'mapas'})
         self.assertFalse((RAIZ / 'mapas').exists())
 
@@ -255,7 +255,7 @@ class Renombrar(unittest.TestCase):
 
     def test_no_mezcla_carpetas(self):
         (self.d / 'Vieja').mkdir()
-        with self.assertRaisesRegex(ValueError, 'ya hay una carpeta'): self.pone('vieja')
+        with self.assertRaisesRegex(ValueError, 'ya hay una carpeta'): self.pone('Vieja' if sys.platform == 'linux' else 'vieja')
         self.assertEqual((A.listar()[0]['nombre'], self.hay()), ('San José', ['San José', 'Vieja']))
 
     @unittest.skipUnless(os.name == 'nt', 'solo Windows bloquea archivos abiertos')
