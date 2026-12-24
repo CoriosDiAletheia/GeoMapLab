@@ -93,7 +93,7 @@ class Idioma(unittest.TestCase):
 class Claves(ConLlavero):
     def test_guarda_en_el_llavero_y_no_la_muestra(self):
         e = claves.guardar('opentopography', f'  {CLAVE} ')
-        self.assertEqual(self.k.d, {('GeoMapLab', 'opentopography'): CLAVE})
+        self.assertEqual(self.k.d, {(claves.SERVICIO, 'opentopography'): CLAVE})
         self.assertEqual(claves.leer('opentopography'), CLAVE)
         self.assertTrue(e[0]['puesta'])
         self.assertNotIn(CLAVE[-6:], json.dumps(e))

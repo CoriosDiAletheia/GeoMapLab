@@ -114,7 +114,8 @@ def agua_historica(rej, v):
 
 def chelsa(rej, v, variable):
     u = f'https://os.zhdk.cloud.switch.ch/chelsav2/GLOBAL/climatologies/1981-2010/bio/CHELSA_{variable}_1981-2010_V.2.1.tif'
-    a = leer(u, rej, v, nodata=65535)                                # el archivo no declara su valor vacío; 65535 es el tope de uint16
+    with rasterio.Env(GDAL_HTTP_TIMEOUT=15, GDAL_HTTP_MAX_RETRY=8):  # su servidor deja conexiones colgadas; son trozos chicos, conviene pedirlos de nuevo pronto
+        a = leer(u, rej, v, nodata=65535)                            # el archivo no declara su valor vacío; 65535 es el tope de uint16
     return a * .1 - (273.15 if variable == 'bio1' else 0)
 
 

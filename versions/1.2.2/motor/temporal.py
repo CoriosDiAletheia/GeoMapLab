@@ -104,7 +104,7 @@ class Almacen:
     def _bajar(self, r: Remoto, a: int, b: int):
         """Baja los trozos a..b (contiguos) y los anexa."""
         fin = (b + 1) * TROZO - 1
-        q = _sesion().get(r.url, headers={'Range': f'bytes={a * TROZO}-{fin if r.total is None else min(fin, r.total - 1)}', 'Accept-Encoding': 'identity'}, timeout=60)
+        q = _sesion().get(r.url, headers={'Range': f'bytes={a * TROZO}-{fin if r.total is None else min(fin, r.total - 1)}', 'Accept-Encoding': 'identity'}, timeout=(10, 20))   # 20 s sin recibir nada: esa conexión se quedó colgada, se pide de nuevo
         if q.status_code not in (200, 206):
             if q.status_code in (403, 404, 410):
                 if q.status_code != 403 or '?' not in r.url:          # con firma, 403 es que caducó: la siguiente lectura trae otra
