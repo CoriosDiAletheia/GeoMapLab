@@ -1,0 +1,6 @@
+{
+  "version": "0.5.1",
+  "entry": "launcher.py",
+  "icon": "recursos/icono.png",
+  "window": "tk"
+}
