@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "If you use GeoMapLab in your work, please cite it. Cite also the data sources named on each map."
+type: software
+title: "GeoMapLab"
+version: "1.2.2"
+date-released: "2026-12-24"
+authors:
+  - name: "Integrity Research Program"
+    website: "https://coriosdialetheia.github.io/integrity-research-program/"
+license: GPL-3.0
+repository-code: "https://github.com/CoriosDiAletheia/GeoMapLab"
+abstract: "Desktop program that makes maps, terrain products and geoscience reports of any place on Earth from public data, on the user's own computer."
+keywords: [geoscience, gis, remote sensing, terrain, geology, Sentinel-2, Copernicus, Landsat]
