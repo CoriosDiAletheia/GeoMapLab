@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GeoMapLab</title>
+<link rel="icon" href="icono.png">
+<link rel="stylesheet" href="lib/maplibre-gl.css">
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/escritorio.css">
+</head>
+<body>
+<div id="splash" class="noche">
+  <svg viewBox="0 0 154.8 580.9" aria-hidden="true"><path id="splash-mark"/></svg>
+  <b>INTEGRITY</b><span>RESEARCH PROGRAM</span>
+</div>
+
+<main id="app">
+  <div id="map"></div>
+
+  <header id="barra">
+    <div class="marca"><svg viewBox="0 0 154.8 580.9" aria-hidden="true"><path class="mark"/></svg><div><b>GeoMapLab <small id="version" title="Versión del motor que está abierto"></small></b><span>Integrity Research Program</span></div></div>
+    <form id="buscar" autocomplete="off" role="search">
+      <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16.500 16.500 4.500 4.500"/></svg>
+      <input id="coords" type="text" spellcheck="false" placeholder="Lugar, coordenadas o enlace de Google Maps" aria-label="Buscar lugar o coordenadas" aria-controls="sugerencias">
+      <div id="sugerencias" hidden></div>
+    </form>
+    <div class="barra-der">
+      <button class="plano" id="btn-3d" aria-pressed="true">Vista 3D</button>
+      <button class="plano" id="btn-norte">Norte arriba</button>
+      <button class="plano" id="btn-sitio" aria-pressed="false">Ficha del sitio</button>
+    </div>
+  </header>
+
+  <nav id="riel" aria-label="Secciones">
+    <button data-p="areas"><svg class="ic" viewBox="0 0 24 24"><path d="M4 7 13 3l7 6-3 11H7z"/><circle cx="4" cy="7" r="1.500"/><circle cx="13" cy="3" r="1.500"/><circle cx="20" cy="9" r="1.500"/><circle cx="17" cy="20" r="1.500"/><circle cx="7" cy="20" r="1.500"/></svg>Áreas</button>
+    <button data-p="generar"><svg class="ic" viewBox="0 0 24 24"><path d="m2 20 7-13 4 7 3-4 6 10z"/></svg>Mapas</button>
+    <button data-p="infra"><svg class="ic" viewBox="0 0 24 24"><path d="M3 17h5v-6h8V6h5"/><path d="M3 14v6M8 8.500h0M21 3v6M16 13.500V8.500"/></svg>Infra&shy;estructura</button>
+    <button data-p="capas"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3 2 8l10 5 10-5zM2 13l10 5 10-5M2 17.500l10 5 10-5"/></svg>Capas</button>
+    <button data-p="resultados"><svg class="ic" viewBox="0 0 24 24"><path d="M3 6h6l2 2h10v11H3z"/></svg>Resultados</button>
+    <button data-p="ajustes"><svg class="ic" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg>Ajustes</button>
+  </nav>
+
+  <section id="izq" class="panel" aria-label="Panel de trabajo">
+    <div id="p-areas" class="hoja"></div><div id="p-generar" class="hoja" hidden></div><div id="p-infra" class="hoja" hidden></div>
+    <div id="p-capas" class="hoja" hidden></div><div id="p-resultados" class="hoja" hidden></div><div id="p-ajustes" class="hoja" hidden></div>
+  </section>
+
+  <section id="der" class="panel cerrado" aria-label="Sitio">
+    <div class="pestanas" id="tabs">
+      <button data-view="punto" aria-current="page">Sitio</button><button data-view="cielo">Fotos</button><button data-view="campo">Libreta</button><button data-view="informe">Informe</button>
+      <button id="der-cerrar" aria-label="Cerrar la ficha del sitio">Cerrar</button>
+    </div>
+    <div id="view-punto" class="hoja"><div id="recientes" class="chips"></div><div id="ficha"></div></div>
+    <div id="view-cielo" class="hoja" hidden></div><div id="view-campo" class="hoja" hidden></div><div id="view-informe" class="hoja" hidden></div>
+  </section>
+
+  <div id="dibujo-barra" hidden><span id="dibujo-txt"></span><button class="btn" id="dibujo-atras">Quitar último</button><button class="btn" id="dibujo-no">Cancelar</button><button class="btn primario" id="dibujo-ok">Terminar</button></div>
+  <div id="lectura" class="mono"><span id="lec-pos">mueve el cursor sobre el mapa</span><span id="lec-escala"></span></div>
+  <button id="mini" class="noche" hidden><i></i><span></span><b></b></button>
+</main>
+
+<div id="busy" class="noche" hidden role="alertdialog" aria-live="polite" aria-label="Trabajando">
+  <div id="orbita" hidden aria-hidden="true"><canvas id="orb-gl"></canvas><canvas id="orb-hud"></canvas></div>
+  <div class="rings"><i></i><i></i><i></i></div>
+  <div id="busy-panel">
+    <p id="busy-text">Trabajando</p>
+    <ol id="busy-lote" hidden></ol>
+    <div id="busy-prog" hidden>
+      <div id="busy-barra" class="barra" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="barra-i"></i></div>
+      <div class="prog-fila"><span id="prog-texto"></span><b id="prog-pct">0 %</b></div>
+    </div>
+    <div class="fila"><button id="busy-fondo" class="btn" type="button" hidden>Seguir trabajando en el mapa</button><button id="busy-cancel" class="btn" type="button" hidden>Cancelar</button></div>
+  </div>
+</div>
+<div id="visor" class="noche" hidden><div class="v-barra"><b class="v-titulo"></b><span class="v-zoom mono"></span><button class="btn" data-v="menos" aria-label="Alejar">−</button><button class="btn" data-v="real">1:1</button><button class="btn" data-v="mas" aria-label="Acercar">+</button><button class="btn" data-v="cerrar">Cerrar</button></div><div class="v-cont"></div><div class="v-pie" hidden></div></div>
+<div id="toast" role="status" hidden></div>
+<dialog id="dialog"><form method="dialog"><h2></h2><div class="body"></div><menu></menu></form></dialog>
+<article id="report"></article>
+
+<script src="/idioma.js"></script>
+<script src="lib/maplibre-gl.js"></script>
+<script src="lib/geotiff.js"></script>
+<script src="js/core.js"></script>
+<script src="js/geo.js"></script>
+<script src="js/data.js"></script>
+<script src="js/archivos.js"></script>
+<script src="js/peso.js"></script>
+<script src="js/hoja.js"></script>
+<script src="js/orbita.js"></script>
+<script src="js/fotos.js"></script>
+<script src="js/mapa.js"></script>
+<script src="js/telefono.js"></script>
+<script src="js/paneles.js"></script>
+<script src="js/reposo.js"></script>
+</body>
+</html>

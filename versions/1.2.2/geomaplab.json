@@ -1,0 +1,6 @@
+{
+  "version": "1.2.2",
+  "entry": "iniciar.pyw",
+  "icon": "web/icono.png",
+  "window": "browser"
+}
