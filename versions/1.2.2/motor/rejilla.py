@@ -122,24 +122,30 @@ def _no_existe(url):
         return False
 
 
+# Servidores que a ratos dejan colgada la conexión. Se les pide directo, con esperas cortas y sin volver a empezar: si no se puede, se dice pronto.
+IMPACIENTES = {'os.zhdk.cloud.switch.ch'}
+PRISA = {'GDAL_HTTP_CONNECTTIMEOUT': '5', 'GDAL_HTTP_TIMEOUT': '6', 'GDAL_HTTP_MAX_RETRY': '4', 'GDAL_HTTP_RETRY_DELAY': '0.3'}
+
+
 def _abrir(url, nivel):
+    prisa = '//' in url and url.split('/')[2] in IMPACIENTES
     if not hasattr(_loc, 'ds'):
         _loc.ds = OrderedDict()
-    aqui = temporal.local(url)
+    aqui = url if prisa else temporal.local(url)
     k = (aqui, nivel)
     if k in _loc.ds:
         _loc.ds.move_to_end(k)
         return _loc.ds[k]
-    for intento in range(4):
+    for intento in range(1 if prisa else 4):
         u = aqui if not intento else aqui + ('&' if '?' in aqui else '?') + f'intento={intento}'   # GDAL recuerda los fallos por dirección
         try:
             d = rasterio.open(u) if nivel < 0 else rasterio.open(u, overview_level=nivel)
             break
         except rasterio.errors.RasterioIOError as e:
             # GDAL dice «no existe» también cuando falla la red: se le pregunta al servidor antes de darlo por inexistente
-            if _no_existe(url):
+            if not prisa and _no_existe(url):
                 raise SinArchivo(url) from e
-            if intento == 3:
+            if prisa or intento == 3:
                 raise RuntimeError(i18n('No pude leer {0}. Revisa la conexión y vuelve a intentarlo.', url.split("/")[2] if "//" in url else url)) from e
             time.sleep(1 + 2 * intento)
     _loc.ds[k] = d

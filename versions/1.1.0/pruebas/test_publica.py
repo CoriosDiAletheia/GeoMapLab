@@ -262,6 +262,88 @@ class ServidorCaido(unittest.TestCase):
         finally:
             F.contesta = antes
 
+    def _con_servidor(self, cuelga):
+        """Lee «lluvia» de un servidor local que deja colgadas las peticiones que diga cuelga(número). Devuelve (valor o error, segundos)."""
+        import http.server
+        import tempfile
+        import threading
+        import time
+        from pathlib import Path
+        import rasterio
+        from rasterio.transform import from_bounds
+        from rasterio.windows import Window
+        from motor import fuentes as F
+        from motor import rejilla as RJ
+        with tempfile.TemporaryDirectory() as d:
+            f = Path(d) / 'a.tif'
+            with rasterio.open(f, 'w', driver='GTiff', width=512, height=512, count=1, dtype='uint16', crs='EPSG:4326', tiled=True, blockxsize=128, blockysize=128, transform=from_bounds(-105, 18, -102, 21, 512, 512)) as o:
+                o.write(np.full((512, 512), 11370, 'u2'), 1)
+            datos = f.read_bytes()
+        fin, n, llave = threading.Event(), [0], threading.Lock()
+
+        class M(http.server.BaseHTTPRequestHandler):
+            protocol_version = 'HTTP/1.1'
+
+            def log_message(self, *a):
+                pass
+
+            def do_GET(self, cuerpo=True):
+                with llave:
+                    n[0] += 1
+                    k = n[0]
+                if cuelga(k):
+                    fin.wait(30)
+                    self.close_connection = True
+                    return
+                r = self.headers.get('Range')
+                a, z = (int(x) if x else len(datos) - 1 for x in r[6:].split('-')) if r else (0, len(datos) - 1)
+                z = min(z, len(datos) - 1)
+                self.send_response(206 if r else 200)
+                self.send_header('Content-Length', str(z - a + 1))
+                self.send_header('Accept-Ranges', 'bytes')
+                if r:
+                    self.send_header('Content-Range', f'bytes {a}-{z}/{len(datos)}')
+                self.end_headers()
+                if cuerpo:
+                    self.wfile.write(datos[a:z + 1])
+
+            def do_HEAD(self):
+                self.do_GET(False)
+        s = http.server.ThreadingHTTPServer(('127.0.0.1', 0), M)
+        s.daemon_threads = True
+        s.handle_error = lambda *a: None                              # los que cuelgan se cortan a propósito
+        threading.Thread(target=s.serve_forever, daemon=True).start()
+        antes, prisa, lugar = F.CHELSA, dict(RJ.PRISA), f'127.0.0.1:{s.server_port}'
+        F.CHELSA = f'http://{lugar}/'
+        RJ.IMPACIENTES.add(lugar)
+        RJ.PRISA.update(GDAL_HTTP_CONNECTTIMEOUT='1', GDAL_HTTP_TIMEOUT='1', GDAL_HTTP_MAX_RETRY='3')
+        t = time.time()
+        try:
+            r = RJ.Rejilla(-103.65, 19.48, -103.59, 19.54, 1000)
+            try:
+                x = float(np.nanmean(F.chelsa(r, Window(0, 0, r.w, r.h), 'bio12')))
+            except RuntimeError as e:
+                x = str(e)
+            return x, time.time() - t
+        finally:
+            fin.set()
+            F.CHELSA = antes
+            RJ.PRISA.clear()
+            RJ.PRISA.update(prisa)
+            RJ.IMPACIENTES.discard(lugar)
+            s.shutdown()
+            s.server_close()
+
+    def test_lee_aunque_cuelgue_una_de_cada_dos(self):
+        x, s = self._con_servidor(lambda k: k > 6 and k % 2)
+        self.assertAlmostEqual(x, 1137, places=3)
+        self.assertLess(s, 30)
+
+    def test_contesta_y_luego_se_cuelga(self):
+        x, s = self._con_servidor(lambda k: k > 7)
+        self.assertIn('CHELSA', str(x))
+        self.assertLess(s, 30)
+
 
 if __name__ == '__main__':
     unittest.main()

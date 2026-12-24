@@ -145,11 +145,19 @@ def contesta(url, segundos=8):
         return bien
 
 
+CHELSA = 'https://os.zhdk.cloud.switch.ch/chelsav2/GLOBAL/climatologies/1981-2010/bio/'
+
+
 def chelsa(rej, v, variable):
-    u = f'https://os.zhdk.cloud.switch.ch/chelsav2/GLOBAL/climatologies/1981-2010/bio/CHELSA_{variable}_1981-2010_V.2.1.tif'
+    u, caido = f'{CHELSA}CHELSA_{variable}_1981-2010_V.2.1.tif', i18n('El servidor de clima CHELSA no responde ahora. Vuelve a intentarlo más tarde.')
     if not contesta(u):                                              # caído, sus reintentos tardarían media hora
-        raise RuntimeError(i18n('El servidor de clima CHELSA no responde ahora. Vuelve a intentarlo más tarde.'))
-    a = leer(u, rej, v, nodata=65535)                                # el archivo no declara su valor vacío; 65535 es el tope de uint16
+        raise RuntimeError(caido)
+    try:
+        with rasterio.Env(**RJ.PRISA):
+            a = leer(u, rej, v, nodata=65535)                        # el archivo no declara su valor vacío; 65535 es el tope de uint16
+    except (RuntimeError, OSError, rasterio.errors.RasterioError) as x:
+        _contesta[u.split('/')[2]] = time.time(), False              # contestó a medias: que lo siguiente no vuelva a esperar
+        raise RuntimeError(caido) from x
     return a * .1 - (273.15 if variable == 'bio1' else 0)
 
 
