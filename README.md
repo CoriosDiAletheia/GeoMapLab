@@ -5,13 +5,60 @@
 <p align="center">Maps, terrain and geoscience reports of any place on Earth, made on your own computer from public data.<br>
 Developed by and for <a href="https://coriosdialetheia.github.io/integrity-research-program/">Integrity Research Program</a>.</p>
 
-![GeoMapLab 1.2.2](docs/screenshot.jpg)
+<p align="center">
+<a href="https://github.com/CoriosDiAletheia/GeoMapLab/releases/latest"><img src="https://img.shields.io/github/v/release/CoriosDiAletheia/GeoMapLab?label=version&color=1f4b35" alt="Latest version"></a>
+<img src="https://img.shields.io/badge/Windows%20%C2%B7%20macOS%20%C2%B7%20Linux-1f4b35" alt="Windows, macOS and Linux">
+<a href="https://github.com/CoriosDiAletheia/GeoMapLab/actions/workflows/check.yml"><img src="https://github.com/CoriosDiAletheia/GeoMapLab/actions/workflows/check.yml/badge.svg" alt="Tests on the three systems"></a>
+<a href="LICENSE"><img src="https://img.shields.io/badge/license-GPL--3.0-1f4b35" alt="GPL-3.0"></a>
+</p>
 
-Outline an area, name it, choose from 51 maps and get clean images, technical sheets, GeoTIFF files for QGIS and PDF reports. Everything is calculated on your computer. English and Spanish.
+<p align="center"><img src="docs/demo.gif" width="800" alt="An area is outlined on a volcano, six maps are chosen, the satellite data arrives and the results appear on the terrain and as a technical sheet"></p>
+
+<p align="center"><b><a href="https://github.com/CoriosDiAletheia/GeoMapLab/releases/download/v1.2.2/GeoMapLab-1.2.2-Windows.cmd">Windows</a> · <a href="https://github.com/CoriosDiAletheia/GeoMapLab/releases/download/v1.2.2/GeoMapLab-1.2.2-macOS.zip">macOS</a> · <a href="https://github.com/CoriosDiAletheia/GeoMapLab/releases/download/v1.2.2/GeoMapLab-1.2.2-Linux.sh">Linux</a></b><br>
+<sub>One file. No administrator rights and nothing to configure. <a href="#download">All versions and how to open them</a></sub></p>
+
+## From an outline to a report
+
+Everything is calculated on your computer, with public data and without an account.
+
+**1. Outline an area.** Draw a polygon, rectangle, circle or strip, type coordinates, or import GeoJSON, KML, GPX or CSV. Give it a name.
+
+![Areas panel over a 3D view of a volcano](docs/areas.jpg)
+
+**2. Choose the maps.** 51 of them, in nine groups: imagery, terrain, water, climate, vegetation and land use, surface minerals, infrastructure, soil, suitability and risk. Each one tells you its resolution, its download size and its limits before you start.
+
+![Maps panel with the list of maps](docs/maps.jpg)
+
+**3. Use them.** See each result on the 3D terrain, or open its folder: clean images, technical sheets, GeoTIFF with the measured values for QGIS, and tables.
+
+![Results panel with a map placed on the terrain](docs/results.jpg)
+
+## What the maps look like
+
+![Twelve maps of Colima volcano: natural color, shaded relief, slope, aspect, infrared, geological composite, vegetation, land cover, wetness, channels, foundations and lineaments](docs/maps-volcano.jpg)
+
+![Four maps of Manzanillo Bay: natural color, land cover, surface water and infrastructure](docs/maps-coast.jpg)
+
+![Four maps of the Grand Canyon: natural color, shaded relief, surface temperature and geological composite](docs/maps-canyon.jpg)
+
+## Ready to print, cite and check
+
+Every map is also a technical sheet with its grid, scale, legend, source, license, capture date and resolution. The area report puts terrain, land cover, climate, soil, geology, earthquakes, infrastructure and your maps in one PDF.
+
+![A technical sheet and pages of an area report](docs/sheet-and-report.jpg)
+
+## Also inside
+
+| | |
+|---|---|
+| ![Infrastructure panel with its categories](docs/infrastructure.jpg) | ![Details of a site: elevation profile, geology and soil](docs/site.jpg) |
+| **Infrastructure of Mexico, offline.** 1.6 million OpenStreetMap features to filter, search, measure and export. | **Details of any point.** Elevation profile, geology, soil, climate, volcanoes, earthquakes, mines, and past and future satellite photos. |
+| ![Simulation of a satellite capturing the area](docs/satellite.jpg) | ![Night theme](docs/night.jpg) |
+| **See where the data comes from.** While you wait, a simulation follows the satellite of each map with the real position of the sun. | **Day and night themes**, in English and Spanish. |
 
 ## Download
 
-One file per version and system. It carries the whole program, installs it for your user only, adds an icon and opens it. No administrator rights and nothing to configure.
+One file per version and system. It carries the whole program, installs it for your user only, adds an icon and opens it. Use **1.2.2**; the older ones are kept for reference.
 
 | Version | Windows | macOS | Linux | Source code |
 |---|---|---|---|---|
@@ -100,6 +147,8 @@ The public editions keep the features of the original versions. What changed: En
 GeoMapLab does not include data: it downloads it from each provider when you ask for a map, and every map names its sources. Copernicus (DEM, Sentinel-1 and 2), USGS (Landsat, 3DEP, ComCat, MRDS), NASA POWER, ESA WorldCover, ISRIC SoilGrids, CHELSA, JRC Global Surface Water, Macrostrat, Smithsonian GVP, MET Norway, INEGI, SEMARNAT, OpenStreetMap, OpenTopography and Esri World Imagery.
 
 Most are open with attribution. **Esri World Imagery has its own terms: review them before any commercial use.** Version 0.6 also uses Open-Meteo, whose free service is for non-commercial use only.
+
+The pictures on this page were made with GeoMapLab 1.2.2 in public places. Background imagery © Esri and its providers; relief from Terrain Tiles; map data © OpenStreetMap contributors.
 
 ## Source code
 
