@@ -49,12 +49,16 @@ Every map is also a technical sheet with its grid, scale, legend, source, licens
 
 ## Also inside
 
-| | |
-|---|---|
-| ![Infrastructure panel with its categories](docs/infrastructure.jpg) | ![Details of a site: elevation profile, geology and soil](docs/site.jpg) |
-| **Infrastructure of Mexico, offline.** 1.6 million OpenStreetMap features to filter, search, measure and export. | **Details of any point.** Elevation profile, geology, soil, climate, volcanoes, earthquakes, mines, and past and future satellite photos. |
-| ![Simulation of a satellite capturing the area](docs/satellite.jpg) | ![Night theme](docs/night.jpg) |
-| **See where the data comes from.** While you wait, a simulation follows the satellite of each map with the real position of the sun. | **Day and night themes**, in English and Spanish. |
+<table>
+<tr>
+<td width="50%" valign="top"><img src="docs/infrastructure.jpg" alt="Infrastructure panel with its categories"><br><br><b>Infrastructure of Mexico, offline.</b> 1.6 million OpenStreetMap features to filter, search, measure and export.</td>
+<td width="50%" valign="top"><img src="docs/site.jpg" alt="Details of a site: elevation profile, geology and soil"><br><br><b>Details of any point.</b> Elevation profile, geology, soil, climate, volcanoes, earthquakes, mines, and past and future satellite photos.</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><img src="docs/satellite.jpg" alt="Simulation of a satellite capturing the area"><br><br><b>See where the data comes from.</b> While you wait, a simulation follows the satellite of each map with the real position of the sun.</td>
+<td width="50%" valign="top"><img src="docs/night.jpg" alt="Night theme"><br><br><b>Day and night themes</b>, in English and Spanish.</td>
+</tr>
+</table>
 
 ## Download
 
@@ -152,10 +156,8 @@ The pictures on this page were made with GeoMapLab 1.2.2 in public places. Backg
 
 ## Source code
 
-```
-versions/     the full source code of each version, with its own README
-installers/   the templates, build.py (makes the installers) and check.py (installs and tests every version)
-```
+- [`versions/`](versions): the full source code of each version, with its own README.
+- [`installers/`](installers): the templates, `build.py` (makes the installers) and `check.py` (installs and tests every version).
 
 To build and test the installers yourself, with Python 3.12 or later:
 
