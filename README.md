@@ -14,7 +14,7 @@ Developed by and for <a href="https://coriosdialetheia.github.io/integrity-resea
 
 <p align="center"><img src="https://cdn.jsdelivr.net/gh/CoriosDiAletheia/GeoMapLab@b15e6cf48a9ef4b4fc467b165fad10b5e87f303d/docs/demo.gif" width="760" alt="An area is outlined on a volcano, six maps are chosen, the satellite data arrives and the results appear on the terrain and as a technical sheet"></p>
 
-<p align="center"><b><a href="https://github.com/CoriosDiAletheia/GeoMapLab/releases/download/v1.2.2/GeoMapLab-1.2.2-Windows.cmd">Windows</a> · <a href="https://github.com/CoriosDiAletheia/GeoMapLab/releases/download/v1.2.2/GeoMapLab-1.2.2-macOS.zip">macOS</a> · <a href="https://github.com/CoriosDiAletheia/GeoMapLab/releases/download/v1.2.2/GeoMapLab-1.2.2-Linux.sh">Linux</a> · <a href="https://github.com/CoriosDiAletheia/GeoMapLab/releases/download/mobile-v1.2.2/GeoMapLab-1.2.2-Android.apk">Android</a></b><br>
+<p align="center"><b><a href="https://github.com/CoriosDiAletheia/GeoMapLab/releases/download/v1.3.0/GeoMapLab-1.3.0-Windows.cmd">Windows</a> · <a href="https://github.com/CoriosDiAletheia/GeoMapLab/releases/download/v1.3.0/GeoMapLab-1.3.0-macOS.zip">macOS</a> · <a href="https://github.com/CoriosDiAletheia/GeoMapLab/releases/download/v1.3.0/GeoMapLab-1.3.0-Linux.sh">Linux</a> · <a href="https://github.com/CoriosDiAletheia/GeoMapLab/releases/download/mobile-v1.2.2/GeoMapLab-1.2.2-Android.apk">Android</a></b><br>
 <sub>One file. No administrator rights and nothing to configure. <a href="#download">All versions and how to open them</a></sub></p>
 
 ## From an outline to a report
@@ -25,7 +25,7 @@ Everything is calculated on your computer, with public data and without an accou
 
 ![Areas panel over a 3D view of a volcano](https://cdn.jsdelivr.net/gh/CoriosDiAletheia/GeoMapLab@b15e6cf48a9ef4b4fc467b165fad10b5e87f303d/docs/areas.jpg)
 
-**2. Choose the maps.** 51 of them, in nine groups: imagery, terrain, water, climate, vegetation and land use, surface minerals, infrastructure, soil, suitability and risk. Each one tells you its resolution, its download size and its limits before you start.
+**2. Choose the maps.** 59 of them, among them imagery, terrain, water, climate, vegetation and land use, surface minerals, infrastructure, soil, suitability, risk, change between dates, solar potential, viewshed and easiest route. Each one tells you its resolution, its download size and its limits before you start.
 
 ![Maps panel with the list of maps](https://cdn.jsdelivr.net/gh/CoriosDiAletheia/GeoMapLab@b15e6cf48a9ef4b4fc467b165fad10b5e87f303d/docs/maps.jpg)
 
@@ -55,18 +55,19 @@ Every map is also a technical sheet with its grid, scale, legend, source, licens
 <td width="50%" valign="top"><img src="https://cdn.jsdelivr.net/gh/CoriosDiAletheia/GeoMapLab@b15e6cf48a9ef4b4fc467b165fad10b5e87f303d/docs/site.jpg" alt="Details of a site: elevation profile, geology and soil"><br><br><b>Details of any point.</b> Elevation profile, geology, soil, climate, volcanoes, earthquakes, mines, and past and future satellite photos.</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><img src="https://cdn.jsdelivr.net/gh/CoriosDiAletheia/GeoMapLab@b15e6cf48a9ef4b4fc467b165fad10b5e87f303d/docs/satellite.jpg" alt="Simulation of a satellite capturing the area"><br><br><b>See where the data comes from.</b> While you wait, a simulation follows the satellite of each map with the real position of the sun.</td>
+<td width="50%" valign="top"><img src="https://cdn.jsdelivr.net/gh/CoriosDiAletheia/GeoMapLab@5812ae2d29d2b93e8cc8584de9d8f3444e07f9d2/docs/satellite-network.jpg" alt="The Earth surrounded by thousands of points: the active satellites in low orbit, with the ones above the area lit"><br><br><b>See where the data comes from.</b> While you wait, a simulation finds the satellite of each map among the more than 16,000 active in low orbit, with their real orbits and the real position of the sun.</td>
 <td width="50%" valign="top"><img src="https://cdn.jsdelivr.net/gh/CoriosDiAletheia/GeoMapLab@b15e6cf48a9ef4b4fc467b165fad10b5e87f303d/docs/night.jpg" alt="Night theme"><br><br><b>Day and night themes</b>, in English and Spanish.</td>
 </tr>
 </table>
 
 ## Download
 
-One file per version and system. It carries the whole program, installs it for your user only, adds an icon and opens it. Use **1.2.2**; the older ones are kept for reference.
+One file per version and system. It carries the whole program, installs it for your user only, adds an icon and opens it. Use **1.3.0**; the older ones are kept for reference.
 
 | Version | Windows | macOS | Linux | Source code |
 |---|---|---|---|---|
-| **1.2.2** (recommended) | [.cmd](https://github.com/CoriosDiAletheia/GeoMapLab/releases/download/v1.2.2/GeoMapLab-1.2.2-Windows.cmd) | [.zip](https://github.com/CoriosDiAletheia/GeoMapLab/releases/download/v1.2.2/GeoMapLab-1.2.2-macOS.zip) | [.sh](https://github.com/CoriosDiAletheia/GeoMapLab/releases/download/v1.2.2/GeoMapLab-1.2.2-Linux.sh) | [versions/1.2.2](versions/1.2.2) |
+| **1.3.0** (recommended) | [.cmd](https://github.com/CoriosDiAletheia/GeoMapLab/releases/download/v1.3.0/GeoMapLab-1.3.0-Windows.cmd) | [.zip](https://github.com/CoriosDiAletheia/GeoMapLab/releases/download/v1.3.0/GeoMapLab-1.3.0-macOS.zip) | [.sh](https://github.com/CoriosDiAletheia/GeoMapLab/releases/download/v1.3.0/GeoMapLab-1.3.0-Linux.sh) | [versions/1.3.0](versions/1.3.0) |
+| 1.2.2 | [.cmd](https://github.com/CoriosDiAletheia/GeoMapLab/releases/download/v1.2.2/GeoMapLab-1.2.2-Windows.cmd) | [.zip](https://github.com/CoriosDiAletheia/GeoMapLab/releases/download/v1.2.2/GeoMapLab-1.2.2-macOS.zip) | [.sh](https://github.com/CoriosDiAletheia/GeoMapLab/releases/download/v1.2.2/GeoMapLab-1.2.2-Linux.sh) | [versions/1.2.2](versions/1.2.2) |
 | 1.1.0 | [.cmd](https://github.com/CoriosDiAletheia/GeoMapLab/releases/download/v1.1.0/GeoMapLab-1.1.0-Windows.cmd) | [.zip](https://github.com/CoriosDiAletheia/GeoMapLab/releases/download/v1.1.0/GeoMapLab-1.1.0-macOS.zip) | [.sh](https://github.com/CoriosDiAletheia/GeoMapLab/releases/download/v1.1.0/GeoMapLab-1.1.0-Linux.sh) | [versions/1.1.0](versions/1.1.0) |
 | 0.6 | [.cmd](https://github.com/CoriosDiAletheia/GeoMapLab/releases/download/v0.6/GeoMapLab-0.6-Windows.cmd) | [.zip](https://github.com/CoriosDiAletheia/GeoMapLab/releases/download/v0.6/GeoMapLab-0.6-macOS.zip) | [.sh](https://github.com/CoriosDiAletheia/GeoMapLab/releases/download/v0.6/GeoMapLab-0.6-Linux.sh) | [versions/0.6](versions/0.6) |
 | 0.5.1 | [.cmd](https://github.com/CoriosDiAletheia/GeoMapLab/releases/download/v0.5.1/GeoMapLab-0.5.1-Windows.cmd) | [.zip](https://github.com/CoriosDiAletheia/GeoMapLab/releases/download/v0.5.1/GeoMapLab-0.5.1-macOS.zip) | [.sh](https://github.com/CoriosDiAletheia/GeoMapLab/releases/download/v0.5.1/GeoMapLab-0.5.1-Linux.sh) | [versions/0.5.1](versions/0.5.1) |
@@ -97,7 +98,7 @@ Open the `.zip`, then **right-click** `GeoMapLab-….command` and choose **Open*
 Ubuntu 20.04, Debian 10, Fedora 29 or later.
 
 ```sh
-sh GeoMapLab-1.2.2-Linux.sh
+sh GeoMapLab-1.3.0-Linux.sh
 ```
 
 The app is added to the applications menu and to the desktop. Versions 1.x open in their own window with Chrome, Edge, Brave or Chromium, on every system. With another browser they open in a normal tab.
@@ -138,16 +139,19 @@ There are no keys in this repository, and each change is scanned for them.
 
 ## What each version does
 
-| | 0.5 | 0.5.1 | 0.6 | 1.1.0 | 1.2.2 |
-|---|:-:|:-:|:-:|:-:|:-:|
-| Terrain maps, HD orthophotos, 3D meshes | ● | ● | ● | ● | ● |
-| 3D export without freezing | | ● | ● | ● | ● |
-| Geology, soils, minerals, next satellite passes | | | ● | ● | ● |
-| Field points, PDF report, validation tests | | | ● | ● | ● |
-| Named areas, map window, 51 maps, area reports | | | | ● | ● |
-| Infrastructure of Mexico offline, radar, water balance, suitability | | | | ● | ● |
-| Low memory use, very large maps, refined detail, day and night animation | | | | | ● |
-| English / Spanish selector | | | | ● | ● |
+| | 0.5 | 0.5.1 | 0.6 | 1.1.0 | 1.2.2 | 1.3.0 |
+|---|:-:|:-:|:-:|:-:|:-:|:-:|
+| Terrain maps, HD orthophotos, 3D meshes | ● | ● | ● | ● | ● | ● |
+| 3D export without freezing | | ● | ● | ● | ● | ● |
+| Geology, soils, minerals, next satellite passes | | | ● | ● | ● | ● |
+| Field points, PDF report, validation tests | | | ● | ● | ● | ● |
+| Named areas, map window, 51 maps, area reports | | | | ● | ● | ● |
+| Infrastructure of Mexico offline, radar, water balance, suitability | | | | ● | ● | ● |
+| Low memory use, very large maps, refined detail, day and night animation | | | | | ● | ● |
+| English / Spanish selector | | | | ● | ● | ● |
+| Steady window during very heavy jobs, time left, pause, continue an interrupted batch | | | | | | ● |
+| Change between dates, burned areas, landslides, soil loss, solar potential, viewshed, easiest route, dam sites | | | | | | ● |
+| Earth from NASA imagery, satellites in 3D, live network of satellites | | | | | | ● |
 
 The public editions keep the features of the original versions. What changed: English by default, API keys in the system vault, macOS and Linux support, and one-file installers. Versions before 0.5 and between 1.1.0 and 1.2.2 were not kept.
 
@@ -166,11 +170,12 @@ GeoMapLab does not include data, except for the infrastructure of Mexico (OpenSt
 
 Most are open with attribution. **Esri World Imagery has its own terms: review them before any commercial use.** Version 0.6 also uses Open-Meteo, whose free service is for non-commercial use only.
 
-The pictures on this page were made with GeoMapLab 1.2.2 in public places. Background imagery © Esri and its providers; relief from Terrain Tiles; map data © OpenStreetMap contributors.
+The pictures on this page were made with GeoMapLab 1.2.2, and the one with the satellites with 1.3.0, in public places. Background imagery © Esri and its providers; relief from Terrain Tiles; map data © OpenStreetMap contributors.
 
 ## Source code
 
 - [`versions/`](versions): the full source code of each version, with its own README.
+- [`tools/`](tools): the scripts that made the Earth textures and the Blender satellites of 1.3.
 - [`mobile/`](mobile): the Android and iPhone apps, which run the engine of 1.2.2.
 - [`installers/`](installers): the templates, `build.py` (makes the installers) and `check.py` (installs and tests every version).
 
