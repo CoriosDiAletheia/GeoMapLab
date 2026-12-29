@@ -84,7 +84,7 @@ def browser_version(version, where, py):
             raise SystemExit('it did not open in two minutes')
         assert e['version'] == version and e['config']['idioma'] == 'en', e['config']
         assert e['catalogo'][0]['nombre'] == 'Satellite mosaic', e['catalogo'][0]
-        assert 'token' not in json.dumps(e) and len(e['catalogo']) == 51
+        assert 'token' not in json.dumps(e) and len(e['catalogo']) == (59 if version == '1.3.0' else 51)
         call('config', {'resultados': str(results)})
         k = call('claves/guardar', {'proveedor': 'opentopography', 'valor': KEY})
         assert k[0]['puesta'] and KEY not in json.dumps(k) + json.dumps(call('estado')), k

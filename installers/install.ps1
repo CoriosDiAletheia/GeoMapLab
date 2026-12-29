@@ -8,7 +8,7 @@
   $ErrorActionPreference = 'Stop'
   $ProgressPreference = 'SilentlyContinue'
   [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
-  $v = if ($env:GML_VERSION) { $env:GML_VERSION } else { '1.2.2' }
+  $v = if ($env:GML_VERSION) { $env:GML_VERSION } else { '1.3.0' }
   if ($v -notmatch '^\d+(\.\d+){1,2}$') { throw "Unknown version: $v" }
   $repo = if ($env:GML_SOURCE) { $env:GML_SOURCE } else { "https://github.com/CoriosDiAletheia/GeoMapLab/releases/download/v$v" }
   $name = "GeoMapLab-$v-Windows.cmd"

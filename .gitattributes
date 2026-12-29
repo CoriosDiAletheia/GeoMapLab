@@ -4,3 +4,6 @@
 *.jpg binary
 *.ico binary
 *.ttf binary
+*.bc1 binary
+*.sat binary
+*.bin binary

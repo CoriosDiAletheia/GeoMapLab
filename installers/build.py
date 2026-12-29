@@ -14,7 +14,6 @@ import json
 import re
 import sys
 import tarfile
-import textwrap
 import zipfile
 from pathlib import Path
 
@@ -64,7 +63,8 @@ def as_tgz(content):
 
 
 def lines(data, width=100, prefix=''):
-    return '\n'.join(prefix + x for x in textwrap.wrap(base64.b64encode(data).decode(), width))
+    t = base64.b64encode(data).decode()
+    return '\n'.join(prefix + t[i:i + width] for i in range(0, len(t), width))
 
 
 def fill(template, values):

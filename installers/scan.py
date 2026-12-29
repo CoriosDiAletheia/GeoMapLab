@@ -11,7 +11,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-BINARY = {'.png', '.jpg', '.ico', '.ttf', '.icns', '.pdf', '.zip', '.jar', '.apk'}
+BINARY = {'.png', '.jpg', '.ico', '.ttf', '.icns', '.pdf', '.zip', '.jar', '.apk', '.bc1', '.sat', '.bin'}
 RULES = {
     'known key format': r'(?:sk-[A-Za-z0-9_\-]{20,}|AIza[\w\-]{30,}|gh[pousr]_\w{20,}|github_pat_\w{20,}|AKIA[A-Z0-9]{16}|[ps]k\.eyJ[\w\-.]+|xox[bap]-[\w\-]{10,}|eyJ[\w\-]{15,}\.[\w\-]{10,}\.[\w\-]+|PLAK\w{20,}|-----BEGIN [A-Z ]*PRIVATE KEY)',
     'key in an address': r'(?i)[?&](?:api_?key|key|token|appid|access_token|subscription-key|sig)=[A-Za-z0-9_\-]{12,}',
