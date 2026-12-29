@@ -1,0 +1,1 @@
+{"area": {"tipo": "corredor", "puntos": [[20.560, -101.200], [20.578, -101.182], [20.592, -101.176]], "ancho_m": 2500, "nombre": "Salamanca"}, "opciones": {"desde": "2026-01-01", "hasta": "2026-11-30", "relieve": "inegi5", "recortar": true, "metodo": "mediana", "nubes": 10}}

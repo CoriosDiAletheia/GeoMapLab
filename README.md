@@ -2,7 +2,7 @@
 
 <h1 align="center">GeoMapLab</h1>
 
-<p align="center">Maps, terrain and geoscience reports of any place on Earth, made on your own computer from public data.<br>
+<p align="center">Maps, terrain and geoscience reports of any place on Earth, made on your own computer or phone from public data.<br>
 Developed by and for <a href="https://coriosdialetheia.github.io/integrity-research-program/">Integrity Research Program</a>.</p>
 
 <p align="center">
@@ -14,7 +14,7 @@ Developed by and for <a href="https://coriosdialetheia.github.io/integrity-resea
 
 <p align="center"><img src="https://cdn.jsdelivr.net/gh/CoriosDiAletheia/GeoMapLab@b15e6cf48a9ef4b4fc467b165fad10b5e87f303d/docs/demo.gif" width="760" alt="An area is outlined on a volcano, six maps are chosen, the satellite data arrives and the results appear on the terrain and as a technical sheet"></p>
 
-<p align="center"><b><a href="https://github.com/CoriosDiAletheia/GeoMapLab/releases/download/v1.2.2/GeoMapLab-1.2.2-Windows.cmd">Windows</a> · <a href="https://github.com/CoriosDiAletheia/GeoMapLab/releases/download/v1.2.2/GeoMapLab-1.2.2-macOS.zip">macOS</a> · <a href="https://github.com/CoriosDiAletheia/GeoMapLab/releases/download/v1.2.2/GeoMapLab-1.2.2-Linux.sh">Linux</a></b><br>
+<p align="center"><b><a href="https://github.com/CoriosDiAletheia/GeoMapLab/releases/download/v1.2.2/GeoMapLab-1.2.2-Windows.cmd">Windows</a> · <a href="https://github.com/CoriosDiAletheia/GeoMapLab/releases/download/v1.2.2/GeoMapLab-1.2.2-macOS.zip">macOS</a> · <a href="https://github.com/CoriosDiAletheia/GeoMapLab/releases/download/v1.2.2/GeoMapLab-1.2.2-Linux.sh">Linux</a> · <a href="https://github.com/CoriosDiAletheia/GeoMapLab/releases/download/mobile-v1.2.2/GeoMapLab-1.2.2-Android.apk">Android</a></b><br>
 <sub>One file. No administrator rights and nothing to configure. <a href="#download">All versions and how to open them</a></sub></p>
 
 ## From an outline to a report
@@ -102,6 +102,16 @@ sh GeoMapLab-1.2.2-Linux.sh
 
 The app is added to the applications menu and to the desktop. Versions 1.x open in their own window with Chrome, Edge, Brave or Chromium, on every system. With another browser they open in a normal tab.
 
+### Android 8 or later
+
+[**Full app**](https://github.com/CoriosDiAletheia/GeoMapLab/releases/download/mobile-v1.2.2/GeoMapLab-1.2.2-Android.apk) (100 MB, with the infrastructure of Mexico) or [**light app**](https://github.com/CoriosDiAletheia/GeoMapLab/releases/download/mobile-v1.2.2/GeoMapLab-1.2.2-Android-light.apk) (23 MB, without it). Open the file on the phone and allow the installation. It is not in Google Play, so Play Protect may show a warning.
+
+It uses the calculation engine of desktop version 1.2.2. The largest map depends on the memory of the phone. It was tested on an emulator with Android 16: [what was tested and what is different](mobile/README.md).
+
+### iPhone and iPad
+
+Experimental: an [unsigned file](https://github.com/CoriosDiAletheia/GeoMapLab/releases/tag/mobile-v1.2.2) for people who can sign apps with their own Apple account. [Details](mobile/README.md#iphone-and-ipad-ios-164-or-later).
+
 ### Remove it
 
 On Windows, use *Settings → Apps*. On macOS and Linux, run `python shortcuts.py --remove` in the program folder. Removing it takes away the icons and never deletes your maps. Then delete the program folder:
@@ -152,7 +162,7 @@ The public editions keep the features of the original versions. What changed: En
 
 ## Data sources and their terms
 
-GeoMapLab does not include data: it downloads it from each provider when you ask for a map, and every map names its sources. Copernicus (DEM, Sentinel-1 and 2), USGS (Landsat, 3DEP, ComCat, MRDS), NASA POWER, ESA WorldCover, ISRIC SoilGrids, CHELSA, JRC Global Surface Water, Macrostrat, Smithsonian GVP, MET Norway, INEGI, SEMARNAT, OpenStreetMap, OpenTopography and Esri World Imagery.
+GeoMapLab does not include data, except for the infrastructure of Mexico (OpenStreetMap) inside the full Android app: it downloads it from each provider when you ask for a map, and every map names its sources. Copernicus (DEM, Sentinel-1 and 2), USGS (Landsat, 3DEP, ComCat, MRDS), NASA POWER, ESA WorldCover, ISRIC SoilGrids, CHELSA, JRC Global Surface Water, Macrostrat, Smithsonian GVP, MET Norway, INEGI, SEMARNAT, OpenStreetMap, OpenTopography and Esri World Imagery.
 
 Most are open with attribution. **Esri World Imagery has its own terms: review them before any commercial use.** Version 0.6 also uses Open-Meteo, whose free service is for non-commercial use only.
 
@@ -161,6 +171,7 @@ The pictures on this page were made with GeoMapLab 1.2.2 in public places. Backg
 ## Source code
 
 - [`versions/`](versions): the full source code of each version, with its own README.
+- [`mobile/`](mobile): the Android and iPhone apps, which run the engine of 1.2.2.
 - [`installers/`](installers): the templates, `build.py` (makes the installers) and `check.py` (installs and tests every version).
 
 To build and test the installers yourself, with Python 3.12 or later:

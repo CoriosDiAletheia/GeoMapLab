@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sin_guardar">No se pudo guardar «%1$s». Revisa el espacio libre del teléfono.</string>
+    <string name="sin_llavero">El teléfono no dejó guardar la clave.</string>
+    <string name="canal_trabajo">Mapas en proceso</string>
+    <string name="canal_listo">Mapas terminados</string>
+    <string name="trabajando">Haciendo tus mapas…</string>
+    <string name="reinicio">Al teléfono se le acabó la memoria y GeoMapLab se reinició. Prueba con un píxel mayor o menos mapas a la vez.</string>
+    <string name="sin_app">Ninguna aplicación de este teléfono abre ese archivo.</string>
+    <string name="sin_permiso_lugar">GeoMapLab no tiene permiso para usar tu ubicación. Actívalo en los ajustes del teléfono.</string>
+    <string name="sin_gps">La ubicación está apagada en este teléfono.</string>
+    <string name="sin_senal">Sin señal de ubicación. Sal a un lugar abierto y vuelve a intentarlo.</string>
+</resources>

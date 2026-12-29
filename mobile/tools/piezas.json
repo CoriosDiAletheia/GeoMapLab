@@ -1,0 +1,7 @@
+{
+  "pyodide": "314.0.8",
+  "origen": "https://cdn.jsdelivr.net/pyodide/v314.0.8/full/",
+  "nucleo": ["pyodide.mjs", "pyodide.asm.mjs", "pyodide.asm.wasm", "python_stdlib.zip", "pyodide-lock.json"],
+  "base": ["numpy", "shapely", "pyproj", "certifi"],
+  "calculo": ["scipy", "rasterio", "affine", "attrs", "click", "cligj", "six", "pillow", "contourpy"]
+}

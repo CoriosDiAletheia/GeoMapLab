@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sin_guardar">Could not save “%1$s”. Check the free space on the phone.</string>
+    <string name="sin_llavero">The phone did not allow storing the key.</string>
+    <string name="canal_trabajo">Maps in progress</string>
+    <string name="canal_listo">Finished maps</string>
+    <string name="trabajando">Making your maps…</string>
+    <string name="reinicio">The phone ran out of memory and GeoMapLab restarted. Try a larger pixel or fewer maps at a time.</string>
+    <string name="sin_app">No app on this phone opens that file.</string>
+    <string name="sin_permiso_lugar">GeoMapLab does not have permission to use your location. Turn it on in the phone settings.</string>
+    <string name="sin_gps">Location is turned off on this phone.</string>
+    <string name="sin_senal">No location signal. Go outdoors and try again.</string>
+</resources>

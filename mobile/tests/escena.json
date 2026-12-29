@@ -1,0 +1,2 @@
+{"area": {"tipo": "circulo", "centro": [19.5126, -103.6174], "radio_m": 2500, "nombre": "Volcan de Colima"},
+ "opciones": {"desde": "2026-01-01", "hasta": "2026-11-30", "nubes": 20, "metodo": "reciente", "res": {"mosaico": 4, "sombra": 15, "ndvi": 10, "arcillas": 10, "natural": 10, "cobertura": 10, "temp": 30}}}

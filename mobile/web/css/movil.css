@@ -1,0 +1,69 @@
+/* Teléfono: el mapa ocupa todo, lo demás son hojas que suben desde abajo. En horizontal ancho y en tabletas queda la distribución de escritorio. */
+:root{--arriba:env(safe-area-inset-top,0px);--abajo:env(safe-area-inset-bottom,0px)}
+html,body{overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
+input,textarea,.mono,dialog .body{-webkit-user-select:text;user-select:text}
+button{touch-action:manipulation}
+#barra{height:calc(var(--cab) + var(--arriba));padding-top:var(--arriba)} #map,.panel,#riel{top:calc(var(--cab) + var(--arriba))}
+#lectura{display:none} #map,.panel{bottom:0} .maplibregl-ctrl-bottom-right{bottom:0} .maplibregl-ctrl-group{display:none}
+#riel{padding-bottom:var(--abajo)}
+#map,#app{background:#24362d}
+.hoja{overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding-bottom:calc(28px + var(--abajo))}
+.asa{display:none}
+.btn{min-height:44px;border-radius:22px;font-size:14px} .btn:active:not(:disabled),.plano:active{background:var(--noche3)} .btn.primario:active:not(:disabled){background:#163626}
+.enlace{font-size:14px;padding:9px 0;margin:-5px 0} .acciones{gap:4px 18px}
+.chk{padding:9px 0;font-size:14.5px} .chk input,.cat summary input{width:21px;height:21px} summary{padding:14px 0;font-size:14.5px}
+.campo{font-size:13px} .campo input,.campo select,.campo textarea,.hoja input[type=text],.hoja input[type=password],.hoja input[type=number],.hoja input[type=date],.hoja input[type=search],.hoja select,dialog input:not([type=checkbox]):not([type=radio]):not([type=color]),dialog select,dialog textarea{font-size:16px;padding:11px 12px;min-height:46px}
+#buscar input{font-size:16px} .plan input{width:96px!important;min-height:40px!important}
+input[type=range]{height:34px}
+/* botones del mapa */
+#m-botones{position:absolute;right:12px;top:calc(var(--cab) + var(--arriba) + 12px);z-index:7;display:flex;flex-direction:column;gap:10px}
+#m-botones button{width:46px;height:46px;border-radius:50%;background:var(--noche2);border:1px solid var(--linea2);display:grid;place-items:center;font:800 16px Titulos,sans-serif;box-shadow:0 4px 14px rgba(16,18,16,.28)}
+#m-botones button:active{background:var(--noche3)} #m-botones [aria-pressed=true]{background:#1f4b35;border-color:#1f4b35;color:#f5f3ee}
+#m-yo.busca svg{animation:late 1s ease-in-out infinite} @keyframes late{50%{opacity:.25}}
+.yo{width:20px;height:20px;border-radius:50%;background:rgba(66,133,244,.28);display:grid;place-items:center} .yo i{width:13px;height:13px;border-radius:50%;background:#2f74e8;border:2.500px solid #fff;box-shadow:0 1px 5px rgba(0,0,0,.5)}
+/* archivos */
+#archivos{position:fixed;inset:0;z-index:20;background:var(--noche2);display:flex;flex-direction:column;padding-top:var(--arriba)}
+#archivos header{display:flex;align-items:center;gap:6px;padding:8px 8px;border-bottom:1px solid var(--linea)} #archivos header button{height:44px;min-width:44px;display:grid;place-items:center;font-size:14px;padding:0 10px}
+.a-titulo{flex:1;font:600 20px/1.1 Titulos,sans-serif;overflow:hidden;text-overflow:ellipsis;white-space:nowrap} .a-cuerpo{flex:1;overflow-y:auto;padding-bottom:calc(20px + var(--abajo))}
+.arch{display:flex;border-bottom:1px solid var(--linea)} .a-ir{flex:1;min-width:0;display:flex;align-items:center;gap:14px;padding:12px 4px 12px 16px;text-align:left} .a-ir img{width:44px;height:44px;object-fit:cover;background:var(--noche3);flex:none} .a-ir .ic{width:26px;height:26px;margin:0 9px;color:var(--menta)}
+.a-ir span{min-width:0} .a-ir b{display:block;font-size:14px;font-weight:600;overflow-wrap:anywhere;line-height:1.3} .a-ir small{color:var(--tenue);font-size:12.500px} .a-mas{width:52px;display:grid;place-items:center;color:var(--tenue)}
+#dibujo-gps{display:inline-flex}
+#orbita{top:var(--arriba)}
+#visor{padding-top:var(--arriba);padding-bottom:var(--abajo)} #visor .v-cont{touch-action:pan-x pan-y} #visor .btn{min-height:40px}
+dialog menu .btn{flex:1 1 auto} dialog{max-height:calc(100dvh - var(--arriba) - var(--abajo) - 24px)}
+#busy.orbita #busy-panel{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:18px 20px calc(20px + var(--abajo));gap:12px;text-align:center}
+#busy.orbita .fila{flex-direction:row;width:100%;max-width:420px} #busy.orbita #busy-lote,#busy.orbita #busy-prog{max-width:420px;text-align:left} #busy.orbita #busy-text{max-width:420px}
+#toast{bottom:calc(84px + var(--abajo));width:max-content;max-width:calc(100vw - 28px)}
+
+@media (orientation:portrait),(max-width:699px){
+  :root{--riel:0px;--cab:62px;--pie:60px}
+  #map{left:0;top:0;bottom:calc(var(--pie) + var(--abajo) - 12px)} #foto-mapa{left:0;top:0;width:100%;height:calc(100% - var(--pie) - var(--abajo) + 12px)}
+  /* buscador flotante */
+  #barra{height:auto;background:none;border:0;display:flex;gap:0;padding:calc(var(--arriba) + 8px) 12px 0;pointer-events:none;z-index:6} #barra>*{pointer-events:auto} .barra-der{display:none}
+  .marca{height:46px;padding:0 3px 0 15px;background:var(--noche2);border:1px solid var(--linea2);border-right:0;border-radius:23px 0 0 23px} .marca>div{display:none} .marca svg{height:27px;width:8px}
+  #buscar{flex:1;height:46px;background:var(--noche2);border-left:0;border-radius:0 23px 23px 0;padding:0 14px 0 10px;box-shadow:none} #buscar .ic{display:none}
+  .marca,#buscar{box-shadow:0 4px 16px rgba(16,18,16,.22)} #barra:focus-within{z-index:10} #buscar:focus-within{box-shadow:0 4px 16px rgba(16,18,16,.22);border-color:var(--linea2)}
+  #sugerencias{left:-28px;top:54px;border-radius:14px;max-height:46vh} #sugerencias button{padding:14px 16px;font-size:15px}
+  #m-botones{top:calc(var(--arriba) + 68px)}
+  /* navegación */
+  #riel{top:auto;left:0;right:0;bottom:0;width:auto;height:calc(var(--pie) + var(--abajo));flex-direction:row;padding:0 4px var(--abajo);border-right:0;border-top:1px solid var(--linea);z-index:12}
+  #riel button{flex:1;min-width:0;gap:4px;padding:8px 1px 4px;font-size:10.500px;justify-content:flex-start;hyphens:manual;line-height:1.1} #riel button:last-child{margin:0} #riel .ic{width:23px;height:23px}
+  #riel button::before{left:22%;right:22%;top:0;bottom:auto;width:auto;height:3px;border-radius:0 0 3px 3px;transform:scaleX(0)} #riel button[aria-current=page]::before{transform:none}
+  /* hojas */
+  .panel,#izq,#der{left:0;right:0;top:auto;bottom:calc(var(--pie) + var(--abajo));width:auto;height:var(--alto,52vh);border:0;border-radius:18px 18px 0 0;box-shadow:0 -10px 34px rgba(16,18,16,.26);z-index:8;transition:transform .34s cubic-bezier(.2,.8,.2,1),height .28s cubic-bezier(.2,.8,.2,1),visibility .34s;will-change:transform}
+  .panel.arrastra{transition:none} #izq.cerrado,#der.cerrado{transform:translateY(calc(100% + 80px))}
+  .asa{display:block;flex:none;height:26px;touch-action:none;cursor:grab} .asa i{display:block;width:40px;height:4px;border-radius:2px;background:var(--linea2);margin:11px auto 0}
+  .hoja{padding:2px 18px 28px} .hoja h2{font-size:27px} .fila-area.elegida{margin:0 -18px;padding:13px 18px} .pie-fijo{margin:16px -18px -28px;padding:12px 18px 14px}
+  #tabs{padding:0 6px} #tabs button{padding:8px 12px 12px;font-size:14px}
+  .rejilla button{min-height:78px} .rejilla b{font-size:14.500px} .rejilla small{font-size:12.500px}
+  .maplibregl-ctrl-bottom-right,body.der-abierto .maplibregl-ctrl-bottom-right{right:0;bottom:12px}
+  body.izq-abierto #m-botones,body.der-abierto #m-botones{z-index:5}
+  /* dibujar: solo mapa, instrucción arriba y botones abajo */
+  body.dibujando .panel,body.dibujando #riel,body.dibujando #m-sitio{visibility:hidden} body.dibujando #barra{visibility:hidden}
+  #dibujo-barra,body.izq-abierto #dibujo-barra{left:10px;right:10px;top:auto;bottom:calc(var(--abajo) + 12px);transform:none;flex-wrap:wrap;white-space:normal;border-radius:18px;padding:12px;gap:8px;z-index:13} #dibujo-txt{flex:1 0 100%;font-size:14px;text-align:center} #dibujo-barra .btn{flex:1 1 40%}
+  #mini{left:12px;right:12px;bottom:auto;top:calc(var(--arriba) + 64px);max-width:none;z-index:9;border-radius:16px;padding:12px 16px} #mini:not([hidden])~*{} body:has(#mini:not([hidden])) #m-botones{top:calc(var(--arriba) + 122px)}
+  dialog{width:calc(100vw - 28px);max-width:480px;border-radius:18px;padding:20px} .tres{grid-template-columns:1fr 1fr}
+}
+@media (orientation:landscape) and (max-height:520px) and (min-width:700px){
+  :root{--riel:74px;--cab:50px} .marca span{display:none} .barra-der{display:none} #riel{overflow-y:auto;padding-top:2px} #riel button{padding:6px 2px;font-size:10px;gap:2px} #riel .ic{width:20px;height:20px} #riel button:last-child{margin:0} .panel{width:min(360px,44vw)} #der{width:min(360px,44vw)}
+}

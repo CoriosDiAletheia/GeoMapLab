@@ -1,0 +1,86 @@
+name: Mobile
+
+# Builds the iPhone app, tries it in a simulator (real maps and a report) and, for a tag such as mobile-v1.2.2,
+# publishes the files. The Android files arrive already signed in the temporary branch "apk": the key never leaves its owner's computer.
+on:
+  push:
+    branches: [main, movil]
+    paths: ['mobile/**', '.github/workflows/mobile.yml']
+    tags: ['mobile-v*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mobile-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  GH_TOKEN: ${{ github.token }}
+  RELEASE: mobile-v1.2.2
+  CERT: '5e5e205c98043762782358ae82ac0948cc18f6b442be46e8af909d7b85804cd1'
+
+jobs:
+  android:                                             # first, because the infrastructure of the iPhone app comes from its APK
+    if: startsWith(github.ref, 'refs/tags/')
+    runs-on: ubuntu-latest
+    permissions: { contents: write }
+    steps:
+      - uses: actions/checkout@v5
+      - name: Check the signature and publish
+        run: |
+          set -eu
+          git fetch -q --depth 1 origin apk
+          mkdir dist && git archive FETCH_HEAD | tar -x -C dist
+          (cd dist && sha256sum -c SHA256SUMS.txt)
+          SIGNER=$(ls "$ANDROID_HOME"/build-tools/*/apksigner | sort -V | tail -1)
+          for a in dist/*.apk; do "$SIGNER" verify --print-certs "$a" | tee /dev/stderr | grep -qi "SHA-256 digest: $CERT"; done
+          TAG="${GITHUB_REF_NAME}"; V="${TAG#mobile-v}"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" dist/* --clobber
+            gh release edit "$TAG" --notes-file mobile/README.md --latest=false
+          else
+            gh release create "$TAG" dist/* --title "GeoMapLab $V for phones" --notes-file mobile/README.md --latest=false
+          fi
+
+  ios:
+    needs: android
+    if: ${{ !cancelled() && needs.android.result != 'failure' }}
+    runs-on: macos-latest
+    timeout-minutes: 60
+    permissions: { contents: write }
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: { python-version: '3.13' }
+      - uses: actions/setup-node@v5
+        with: { node-version: '24' }
+      - run: brew install -q xcodegen
+      - name: Infrastructure of Mexico, from the published APK
+        run: |
+          mkdir -p mobile/build
+          if gh release download "$RELEASE" -p 'GeoMapLab-*-Android.apk' -O full.apk; then
+            unzip -p full.apk assets/infra.bin > mobile/build/infra.bin && rm full.apk && ls -l mobile/build/infra.bin
+          elif [ "${{ github.ref_type }}" = tag ]; then exit 1; fi
+      - run: python mobile/build.py
+      - name: Compile
+        working-directory: mobile/ios
+        run: |
+          set -o pipefail
+          xcodegen -q
+          X="xcodebuild -quiet -project GeoMapLab.xcodeproj -scheme GeoMapLab -derivedDataPath ../build/ios CODE_SIGNING_ALLOWED=NO"
+          $X -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' build
+          $X -configuration Debug -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' CODE_SIGN_IDENTITY=- CODE_SIGNING_ALLOWED=YES build
+      - name: Real maps and a report in the simulator
+        run: bash mobile/tests/ios.sh mobile/build/ios/Build/Products/Debug-iphonesimulator/GeoMapLab.app mobile/build/prueba-ios
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: ios-test, path: mobile/build/prueba-ios, if-no-files-found: ignore }
+      - name: Publish
+        if: github.ref_type == 'tag'
+        run: |
+          set -eu
+          TAG="${GITHUB_REF_NAME}"; F="GeoMapLab-${TAG#mobile-v}-iOS-unsigned.ipa"
+          mkdir Payload && cp -R mobile/build/ios/Build/Products/Release-iphoneos/GeoMapLab.app Payload/
+          zip -qr "$F" Payload && gh release upload "$TAG" "$F" --clobber

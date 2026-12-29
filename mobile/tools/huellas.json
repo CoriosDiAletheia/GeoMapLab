@@ -1,0 +1,20 @@
+{
+ "pyodide.mjs": "1bb8cc14f9405aaa7cd4e00c12edd0a8539de9cc026618d6ee5a9663f367dc70",
+ "pyodide.asm.mjs": "22514b8be6980e28a02c8b1d6387ce8dfe666fc4edf8d547cff5dce29ff4d972",
+ "pyodide.asm.wasm": "e14d49ceca9b4a0e274ea918f3a898de2d3880b6e5573a6cfe1a2267ecc70329",
+ "python_stdlib.zip": "2bd3394a145bfbbe5bbc9d9d6ab9136abbb986c6fef6c142b3a2962227aa5c28",
+ "pyodide-lock.json": "5dc2fc119108bc148c7457dc86e7675b5c87e1cafd420b9c34c1eaef7b36c010",
+ "numpy-2.4.6-cp314-cp314-pyemscripten_2026_0_wasm32.whl": "a292c1f5d7d8a2208cd5e94fc467604c131cabcd2fc14fed6eefde121e7fabdf",
+ "shapely-2.1.2-cp314-cp314-pyemscripten_2026_0_wasm32.whl": "0c2dec4d6d251e53007db02416d0163e272a161dbb9248d31a841032098e75a3",
+ "pyproj-3.7.2-cp314-cp314-pyemscripten_2026_0_wasm32.whl": "5009a60e9f2779e831e52ca19e920c29f041a09e437bb2b8868f298fb3ea8364",
+ "certifi-2026.4.22-py3-none-any.whl": "c2c0091986db798df5fd84582d289496f31244a898ec032b7015278c2d82c80c",
+ "scipy-1.18.0-cp314-cp314-pyemscripten_2026_0_wasm32.whl": "17ee329a957863516d1bb6a6aaa0c60576fac027e9cd3d43de27f58b5b599b50",
+ "rasterio-1.5.0-cp314-cp314-pyemscripten_2026_0_wasm32.whl": "f03ace86a3c79dbfde7cf404327993efa11be4192c6df5536165c02c8cbb243b",
+ "affine-2.4.0-py3-none-any.whl": "3d328dc17ee7e1b46be7233f53edade731743eccb070ccc3a86f0745f7f5d0de",
+ "attrs-26.1.0-py3-none-any.whl": "0506ebb8e46c83017941a7239eecb2f74420d332cf1f341bddc43a217ab0bb66",
+ "click-8.3.1-py3-none-any.whl": "d3118144289833a6a3868e953a63a57f6166b33497e1cbe6231423de27465f78",
+ "cligj-0.7.2-py3-none-any.whl": "a0050b50170bf6b5b43653c497398180b2f64976b41b11c135248da887a71e18",
+ "six-1.17.0-py2.py3-none-any.whl": "228c50f73aa7addf2c2ccf2979c256802a59ab69cad8152b31b9443cc8140f42",
+ "pillow-12.2.0-cp314-cp314-pyemscripten_2026_0_wasm32.whl": "e29838b7a756e4ee0f27a9cfa9a387ee0dfa2e9dd44be2dd595130b9f9d93ac3",
+ "contourpy-1.3.3-cp314-cp314-pyemscripten_2026_0_wasm32.whl": "0ac15ebf9f820d2d1c3526388aa2818b631cb6c4aae1682efd6b4cc12c1f302c"
+}

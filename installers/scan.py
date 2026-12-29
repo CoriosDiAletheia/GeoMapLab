@@ -11,7 +11,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-BINARY = {'.png', '.jpg', '.ico', '.ttf', '.icns', '.pdf', '.zip'}
+BINARY = {'.png', '.jpg', '.ico', '.ttf', '.icns', '.pdf', '.zip', '.jar', '.apk'}
 RULES = {
     'known key format': r'(?:sk-[A-Za-z0-9_\-]{20,}|AIza[\w\-]{30,}|gh[pousr]_\w{20,}|github_pat_\w{20,}|AKIA[A-Z0-9]{16}|[ps]k\.eyJ[\w\-.]+|xox[bap]-[\w\-]{10,}|eyJ[\w\-]{15,}\.[\w\-]{10,}\.[\w\-]+|PLAK\w{20,}|-----BEGIN [A-Z ]*PRIVATE KEY)',
     'key in an address': r'(?i)[?&](?:api_?key|key|token|appid|access_token|subscription-key|sig)=[A-Za-z0-9_\-]{12,}',
@@ -19,7 +19,7 @@ RULES = {
     '32 or 40 hexadecimal characters': r'(?<![\w/#@])(?:[0-9a-f]{32}|[0-9a-f]{40})(?!\w)',
     'user and password in an address': r'https?://[^/\s:"\'`$]+:[^/\s@"\'`$]+@',
     'e-mail address': r'(?<![\w@])[\w.+\-]+@(?!example|users\.noreply)[a-z0-9\-]+\.(?:com|org|net|mx|edu|io)\b',
-    'folder of a person': r'(?i)\b[a-z]:[\\/]+users[\\/]+(?!public|runner)\w+|/Users/(?!runner)\w+/|/home/(?!runner)\w+/',
+    'folder of a person': r'(?i)\b[a-z]:[\\/]+users[\\/]+(?!public|runner)\w+|/Users/(?!runner)\w+/|/home/(?!runner|pyodide)\w+/',
 }
 # invented values that the tests need
 ALLOWED = {'abcdef0123456789abcdef0123456789', 'notarealkey0123456789abcdef012345'}

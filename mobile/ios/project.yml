@@ -1,0 +1,30 @@
+# Proyecto de Xcode, descrito en texto. Se genera con XcodeGen:   cd mobile/ios && xcodegen
+name: GeoMapLab
+options:
+  bundleIdPrefix: io.github.coriosdialetheia
+  deploymentTarget: { iOS: "16.4" }
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    TARGETED_DEVICE_FAMILY: "1,2"
+    ENABLE_BITCODE: "NO"
+    MARKETING_VERSION: "1.2.2"
+    CURRENT_PROJECT_VERSION: "1"
+targets:
+  GeoMapLab:
+    type: application
+    platform: iOS
+    sources:
+      - path: Fuentes
+      - path: Recursos/Assets.xcassets
+      - path: ../build/www
+        type: folder
+        buildPhase: resources
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: io.github.coriosdialetheia.geomaplab
+        PRODUCT_NAME: GeoMapLab
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        INFOPLIST_FILE: Recursos/Info.plist
+        CODE_SIGN_ENTITLEMENTS: ""

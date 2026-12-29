@@ -1,0 +1,10 @@
+import { abrir } from './navegador.mjs';
+const n = await abrir('http://127.0.0.1:46200/'); const ya = ms => new Promise(r => setTimeout(r, ms));
+n.alAviso(t => { if (!/^(log|info|debug)/.test(t)) console.log('|', t.slice(0, 300)); });
+await ya(5000);
+const q = `JSON.stringify([map.getPadding(), map.isMoving(), map.project([E.punto.lon, E.punto.lat]), izq.className, izq.offsetHeight])`;
+console.log(await n.correr(q));
+await n.correr(`abrirIzq('capas')`); await ya(1500); console.log(await n.correr(q));
+await n.correr(`abrirIzq('capas')`); await ya(1500); console.log(await n.correr(q)); await n.foto('build/c1.jpg');
+await n.correr(`abrirIzq('areas'); elegirArea(E.areas[0].id)`); await ya(2600); console.log(await n.correr(q)); await n.foto('build/c2.jpg');
+await n.cerrar();

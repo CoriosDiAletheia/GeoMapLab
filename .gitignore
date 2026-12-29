@@ -6,3 +6,12 @@ vendor/
 versions/*/datos/
 versions/*/Resultados/
 .DS_Store
+mobile/build/
+mobile/android/.gradle/
+mobile/android/**/build/
+mobile/android/local.properties
+mobile/ios/*.xcodeproj/
+*.jks
+*.keystore
+*.apk
+*.ipa

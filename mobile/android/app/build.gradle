@@ -1,0 +1,37 @@
+import groovy.json.JsonSlurper
+
+plugins { id 'com.android.application' }
+
+// La página y el motor los arma mobile/build.py en mobile/build/www; aquí solo se empacan.
+def version_ = new JsonSlurper().parse(file('../../version.json'))
+// -Pligera: menos de 30 MB, sin la base de infraestructura y con las librerías en XZ (python mobile/build.py --ligera)
+def ligera = project.hasProperty('ligera')
+def www = file(ligera ? '../../build/www-ligera' : '../../build/www')
+// Firma: un archivo fuera del repositorio con almacen, clave, alias. Sin él sale una APK sin firmar.
+def firma = new Properties()
+def archivoFirma = System.getenv('GML_FIRMA') ? file(System.getenv('GML_FIRMA')) : null
+if (archivoFirma?.exists()) archivoFirma.withInputStream { firma.load(it) }
+
+android {
+    namespace 'io.github.coriosdialetheia.geomaplab'
+    compileSdk 36
+    defaultConfig {
+        applicationId 'io.github.coriosdialetheia.geomaplab'
+        minSdk 26
+        targetSdk 36
+        versionCode version_.compilacion
+        versionName version_.version
+        buildConfigField 'boolean', 'LIGERA', ligera.toString()
+    }
+    buildFeatures { buildConfig true }
+    sourceSets { main { assets.srcDirs = [www] } }
+    androidResources { noCompress += ['bin', 'xz'] }                        // infra.bin se lee por tramos, sin abrirlo entero
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+    signingConfigs { if (firma.almacen) { propia { storeFile file(firma.almacen); storePassword firma.clave; keyAlias firma.alias; keyPassword firma.clave } } }
+    buildTypes { release { minifyEnabled false; if (firma.almacen) signingConfig signingConfigs.propia } }
+    lint { abortOnError false; checkReleaseBuilds false }
+}
+
+dependencies { implementation 'org.tukaani:xz:1.10' }
+
+tasks.named('preBuild') { doFirst { if (!new File(www, 'index.html').exists()) throw new GradleException('Falta armar la app: python mobile/build.py') } }
