@@ -19,6 +19,12 @@ setTimeout(() => { console.log('TIEMPO AGOTADO'); foto('agotado'); process.exit(
 const fin = `(async () => { while (Motor.trabajo?.estado === 'activo' || !Motor.trabajo) await new Promise(r => setTimeout(r, 200)); const t = Motor.trabajo; return JSON.stringify([t.estado, t.error, t.segundos, t.resultado?.fallos, t.resultado?.hechos?.map(h => [h.clave, h.px]), t.resultado?.pdf]); })()`;
 await correr(`(async () => { while (typeof motorListo === 'undefined' || !motorListo) await new Promise(r => setTimeout(r, 200)); })()`); console.log(T(), 'motor listo; memoria', await correr('EST.movil.memoria_mb'), 'MB; tope', await correr('EST.tope_px / 1e6'), 'Mpx');
 if (paso === 'area') { console.log(await correr(`(async () => { if (!(await api('areas')).length) await api('areas', { tipo: 'circulo', centro: [19.5126, -103.6174], radio_m: 2500, nombre: 'Volcán de Colima' }); await cargarAreas(); elegirArea(E.areas[0].id); return E.areas.length; })()`)); await ya(3000); foto('area'); }
+if (paso === 'calculo') {                                             // sin la animación del satélite: un emulador sin tarjeta gráfica no la aguanta
+  const [que, ...k] = process.argv.slice(3);
+  await correr(que === 'generar' ? `G.sel = new Set(${JSON.stringify(k)}); G.o.res_todas = null; Motor.lanzar('generar', { area: E.area, claves: ${JSON.stringify(k)}, opciones: opciones() }).then(() => 1)`
+    : `Motor.lanzar('reporte', { area: E.areas[0].id, opciones: { distancias_m: [1000, 5000], filtros: {}, mapas: true, relieve: '' } }).then(() => 1)`);
+  console.log(T(), await correr(fin));
+}
 if (paso === 'mapas') {
   const k = process.argv.slice(3); await correr(`G.sel = new Set(${JSON.stringify(k)}); G.o.res_todas = null; mostrarIzq('generar')`); await ya(1200); foto('plan');
   await correr(`$('#g-ir').click()`); await ya(12000); foto('captura'); console.log(T(), 'mitad', await correr(`Motor.trabajo?.texto`));
