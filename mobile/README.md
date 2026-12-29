@@ -31,7 +31,7 @@ Apple only installs apps signed with an Apple developer account, and this file i
 ## What was tested
 
 - 49 of the 51 maps were compared with the desktop version on the same areas and give the same result, except for the infrastructure lengths. The topographic profile and the pipelines map (in a place that has pipelines) were not compared.
-- Android was tested on an Android 16 emulator. The iPhone app was tested only in a simulator.
+- Android was tested on an Android 16 emulator. The iPhone app was tested only in a simulator, where it made three maps and a report. Neither was tested on a real phone by us before publishing.
 - The 5 m terrain of INEGI was not tested on the phone version.
 
 Found a problem? [Open an issue](https://github.com/CoriosDiAletheia/GeoMapLab/issues) with your phone model and the map you were making.

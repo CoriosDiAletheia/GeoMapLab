@@ -13,6 +13,6 @@ void arrancar('reporte', { area: E.areas[0].id, opciones: { distancias_m: [1000]
 await pausa(1500); const r = await acaba(); anota('reporte', r);
 const archivos = (await (await Nativo.traer('lista', { raiz: 'resultados' })).json()).filter(x => x[1] >= 0).map(x => x.slice(0, 2)); anota('archivos', archivos);
 const k = await api('claves/guardar', { proveedor: 'opentopography', valor: 'notarealkey0123456789abcdef012345' }), b = await api('claves/borrar', { proveedor: 'opentopography' }); anota('clave', [k[0].puesta, b[0].puesta]);
-const bien = m.estado === 'listo' && !m.fallos?.length && m.hechos?.length === MAPAS.length && r.estado === 'listo' && archivos.some(x => x[0].endsWith('.pdf') && x[1] > 20000);
+const bien = m.estado === 'listo' && !m.fallos?.length && m.hechos?.length === MAPAS.length && r.estado === 'listo' && !!r.pdf && archivos.some(x => x[0].endsWith('.pdf') && x[1] > 20000);
 anota('fin', bien);
 return bien;

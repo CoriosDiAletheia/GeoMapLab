@@ -21,7 +21,7 @@ const Motor = (() => {
       w.onerror = e => { mal(new Error(e.message)); morir(e.message); };
       w.onmessage = ({ data: d }) => {
         if (d.t === 'escribir') return Nativo.escribir(d);
-        if (d.t === 'progreso') { trabajo = JSON.parse(d.trabajo); return; }
+        if (d.t === 'progreso') { const t = JSON.parse(d.trabajo); trabajo = t.estado === 'listo' ? { ...t, estado: 'activo' } : t; return; }   // «listo» lo dice «fin», cuando ya están los archivos y el PDF
         if (d.t === 'fin') { const t = JSON.parse(d.trabajo); if (d.memoria > 9e8) m.cansado = true; return void terminar(t?.id ? t : { ...trabajo, ...t }); }
         if (d.t === 'clave') return Nativo.clave(d);
         if (d.t === 'listo') return ok();
