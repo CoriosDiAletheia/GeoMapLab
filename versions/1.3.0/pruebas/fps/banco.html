@@ -1,0 +1,68 @@
+<!doctype html><meta charset="utf-8"><title>Banco de FPS</title>
+<style>html,body{margin:0;height:100%;background:#000;overflow:hidden}canvas{position:absolute;inset:0;width:100%;height:100%}</style>
+<canvas id="gl"></canvas><canvas id="hud"></canvas>
+<script>
+const P = new URLSearchParams(location.search), ver = P.get('v') || '1.3.0', sin = (P.get('sin') || '').split(',').filter(Boolean), segundos = +(P.get('s') || 30), fotos = (P.get('fotos') || '').split(',').filter(Boolean).map(Number);
+const dpr = +(P.get('dpr') || devicePixelRatio || 1);
+// Se antepone al motor dentro del Worker: cronometra en la gráfica cada dibujo y permite apagar capas.
+const previo = `(${function (sin) {
+  const nombres = new WeakMap(), fuentes = new WeakMap(), M = self.__M = { capas: {}, cuadros: 0, sinReloj: false, tam: '' };
+  const nombrar = f => /uLinea/.test(f) ? 'red' : /uniform float uA;/.test(f) ? 'velo' : /uBarrido/.test(f) ? 'terreno' : /define CERCA/.test(f) ? 'tierra-cerca' : /uRotNub/.test(f) ? 'tierra' : /uniform float uR, uH/.test(f) ? 'atmosfera' : /uLuzSat/.test(f) ? 'satelite' : /gl_PointCoord/.test(f) ? 'estrellas' : '';
+  const orig = OffscreenCanvas.prototype.getContext;
+  OffscreenCanvas.prototype.getContext = function (tipo, op) {
+    if (/^webgl/.test(tipo) && op && sin.includes('msaa')) op = { ...op, antialias: false };
+    if (/^webgl/.test(tipo) && op && sin.includes('desync')) op = { ...op, desynchronized: false };
+    if (tipo === 'webgl2' && sin.includes('webgl2')) return null;
+    const c = orig.call(this, tipo, op);
+    if (!c) return c;
+    if (tipo === '2d' && this.__hud && sin.includes('hud') && !c.__mudo) { c.__mudo = 1; for (const k of ['fillText', 'fillRect', 'stroke', 'fill', 'drawImage', 'strokeRect']) c[k] = () => {}; }
+    if (!/^webgl/.test(tipo) || c.__medido) return c;
+    c.__medido = 1;
+    const g2 = tipo === 'webgl2', x = c.getExtension(g2 ? 'EXT_disjoint_timer_query_webgl2' : 'EXT_disjoint_timer_query'), pend = [];
+    M.sinReloj = !x; M.contexto = tipo;
+    const api = x && (g2 ? { n: () => c.createQuery(), a: q => c.beginQuery(x.TIME_ELAPSED_EXT, q), z: () => c.endQuery(x.TIME_ELAPSED_EXT), l: q => c.getQueryParameter(q, c.QUERY_RESULT_AVAILABLE), r: q => c.getQueryParameter(q, c.QUERY_RESULT), d: q => c.deleteQuery(q) }
+      : { n: () => x.createQueryEXT(), a: q => x.beginQueryEXT(x.TIME_ELAPSED_EXT, q), z: () => x.endQueryEXT(x.TIME_ELAPSED_EXT), l: q => x.getQueryObjectEXT(q, x.QUERY_RESULT_AVAILABLE_EXT), r: q => x.getQueryObjectEXT(q, x.QUERY_RESULT_EXT), d: q => x.deleteQueryEXT(q) });
+    const ss = c.shaderSource.bind(c), at = c.attachShader.bind(c), up = c.useProgram.bind(c); let actual = '';
+    c.shaderSource = (s, f) => { fuentes.set(s, f); ss(s, f); };
+    c.attachShader = (p, s) => { const n = nombrar(fuentes.get(s) || ''); if (n) nombres.set(p, n); at(p, s); };
+    c.useProgram = p => { actual = nombres.get(p) || 'otro'; up(p); };
+    const clear = c.clear.bind(c); let ultimo = 0;
+    c.clear = m => { if ((m & c.COLOR_BUFFER_BIT) && performance.now() - ultimo > 3) { M.cuadros++; ultimo = performance.now(); M.tam = c.drawingBufferWidth + 'x' + c.drawingBufferHeight;
+      while (pend.length && api.l(pend[0].q)) { const { q, n } = pend.shift(), e = M.capas[n] ||= { ms: 0, k: 0 }; e.ms += api.r(q) / 1e6; e.k++; api.d(q); } } ultimo = performance.now(); clear(m); };
+    for (const k of ['drawElements', 'drawArrays']) { const f = c[k].bind(c); c[k] = (...a) => { if (sin.includes(actual)) return; if (!api || pend.length > 300) { const e = M.capas[actual] ||= { ms: 0, k: 0 }; e.k++; return f(...a); } const q = api.n(); api.a(q); f(...a); api.z(); pend.push({ q, n: actual }); }; }
+    return c;
+  };
+  self.i18n = (t, ...a) => t.replace(/\{(\d)\}/g, (_, i) => a[i]); self.LOC = 'es-MX';
+  addEventListener('message', e => { if (e.data?.tipo === 'init') e.data.hud.__hud = 1; if (e.data?.tipo === '__leer') { self.postMessage({ tipo: '__M', M: JSON.parse(JSON.stringify(M)) }); M.capas = {}; M.cuadros = 0; } });
+}})(${JSON.stringify(sin)});\n`;
+(async () => {
+  const raf = []; let pr = 0; const bucle = t => { if (pr) raf.push(t - pr); pr = t; requestAnimationFrame(bucle); }; requestAnimationFrame(bucle);
+  const codigo = previo + await (await fetch(`/v/${ver}/web/js/orbita-motor.js`)).text();
+  const w = new Worker(URL.createObjectURL(new Blob([codigo], { type: 'text/javascript' })));
+  const gl = document.getElementById('gl'), hud = document.getElementById('hud'), og = gl.transferControlToOffscreen(), oh = hud.transferControlToOffscreen();
+  const salida = { v: ver, sin, ventana: `${innerWidth}x${innerHeight}@${dpr}`, errores: [], tramos: [] }; let leer = null, cal = [];
+  w.onerror = e => salida.errores.push(e.message);
+  w.onmessage = e => { const d = e.data; if (d.tipo === 'error') salida.errores.push(d.texto); if (d.tipo === 'fps') cal.push(d.calidad); if (d.tipo === '__M') leer?.(d.M); };
+  const m = { w: innerWidth, h: innerHeight, dpr, visible: .78 };
+  w.postMessage({ tipo: 'init', gl: og, hud: oh, base: `${location.origin}/v/${ver}/web/`, ...m, fuentes: [] }, [og, oh]);
+  w.postMessage({ tipo: 'precarga' });
+  const lat = 19.513, lon = -103.6175, km = 20, a = km / 2 / 110.57, o = km / 2 / (111.32 * Math.cos(lat * Math.PI / 180));    // volcán de Colima, el mismo de las capturas públicas
+  const r = { norte: lat + a, sur: lat - a, este: lon + o, oeste: lon - o, ancho_km: km, alto_km: km };
+  w.postMessage({ tipo: 'iniciar', lat, lon, r, nivel: 0, fecha: Date.UTC(2026, 11, 28, 0, Math.round(60 * +(P.get('utc') || 18))) });
+  const ES = { s2: ['SENTINEL-2A', 786], landsat: ['LANDSAT 9', 705], wc: ['SENTINEL-1C', 693], dem: ['TanDEM-X', 514], esri: ['WORLDVIEW-3', 617] }, es = P.get('sat') || 's2';
+  w.postMessage({ tipo: 'mision', k: 'natural', titulo: 'Prueba', r, base: { nombre: ES[es][0], alt: ES[es][1], vel: 7.45, inc: 98.6, sensor: 'MSI', gsd: 10 }, bandas: 'B04 · B03 · B02', estilo: es });
+  w.postMessage({ tipo: 'progreso', teselas: 0, total: 100, bytes: 0, f: .01, sat: ES[es][0] });
+  const t0 = performance.now(), hasta = s => new Promise(ok => setTimeout(ok, Math.max(0, t0 + s * 1000 - performance.now())));
+  for (let s = 2; s <= segundos; s += 2) {
+    await hasta(s);
+    const M = await new Promise(ok => { leer = ok; w.postMessage({ tipo: '__leer' }); }), n = M.cuadros || 1, d = raf.splice(0).sort((x, y) => x - y);
+    const gpu = Object.fromEntries(Object.entries(M.capas).map(([k, e]) => [k, +(e.ms / n).toFixed(2)]));
+    salida.contexto = M.contexto; salida.sinReloj = M.sinReloj;
+    salida.tramos.push({ s, fps: +(M.cuadros / 2).toFixed(1), pagina: +(d.length / 2).toFixed(1), peor: Math.round(d.at(-1) || 0), p95: Math.round(d[Math.floor(d.length * .95)] || 0), tam: M.tam, calidad: cal.at(-1), gpu, total: +Object.values(gpu).reduce((x, y) => x + y, 0).toFixed(2) });
+    w.postMessage({ tipo: 'progreso', teselas: s, total: 100, bytes: 0, f: s / 100, sat: ES[es][0] });
+    if (fotos.includes(s)) { const c = document.createElement('canvas'); c.width = innerWidth; c.height = innerHeight; const g = c.getContext('2d'); g.drawImage(gl, 0, 0, c.width, c.height); g.drawImage(hud, 0, 0, c.width, c.height); await fetch(`/foto?n=${ver}_${s}${sin.length ? '_sin-' + sin.join('-') : ''}`, { method: 'POST', body: await new Promise(k => c.toBlob(k, 'image/png')) }); }
+  }
+  await fetch('/fin', { method: 'POST', body: JSON.stringify(salida) });
+  document.title = 'listo';
+})();
+</script>

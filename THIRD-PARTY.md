@@ -10,6 +10,9 @@ These files travel inside the versions and keep their own licenses. All are comp
 | [Big Shoulders](https://github.com/xotypeco/big_shoulders) | `fonts`, `fuentes` | [SIL OFL 1.1](docs/OFL-1.1.txt), © The Big Shoulders Project Authors |
 | [IBM Plex Mono](https://github.com/IBM/plex) | `fonts`, `fuentes` | [SIL OFL 1.1](docs/OFL-1.1.txt), © IBM Corp., with Reserved Font Name "Plex" |
 | Night lights | `versions/1.*/web/luces.jpg` | NASA Black Marble, public domain |
+| Earth surface, clouds and night lights of 1.3 | `versions/1.3.*/web/tierra/` | NASA Blue Marble Next Generation, VIIRS NOAA-20 corrected reflectance (2024-09-21) and Black Marble 2016, from NASA GIBS (EOSDIS); free to use, with credit |
+| Orbits of active satellites in 1.3 | `versions/1.3.*/web/tierra/orbitas.bin` | General perturbations data from [CelesTrak](https://celestrak.org), 2026-12-29; free to use, with credit |
+| Satellite models of 1.3 | `versions/1.3.*/web/satelites/` | Made for this project in Blender (`tools/satellites`), GPL-3.0. Public photographs and drawings were used only as reference |
 
 ## Inside the phone apps
 
